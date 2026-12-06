@@ -34,7 +34,10 @@
 - [x] Select an open-source license
 - [x] Create the initial commit
 - [x] Create a GitHub repository
+- [x] Configure secure GitHub authentication
 - [x] Push the initial project version
+- [x] Verify the public repository
+- [x] Add relevant repository topics
 
 ## Phase 03 — Dataset Preparation
 

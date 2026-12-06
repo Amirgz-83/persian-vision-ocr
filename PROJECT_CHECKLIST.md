@@ -1,0 +1,123 @@
+# Persian Vision OCR — Project Roadmap
+
+**Author:** Amirhossein Goudarzi
+**Project Type:** Academic Research and Portfolio
+**Project Status:** In Development
+
+## Phase 00 — Research Planning
+
+- [x] Define the research topic
+- [x] Define academic and portfolio objectives
+- [x] Define the research question
+- [ ] Finalize the research hypotheses
+- [ ] Finalize the research proposal
+
+## Phase 01 — Environment Setup
+
+- [x] Verify system requirements
+- [x] Configure Python 3.12
+- [x] Configure Visual Studio Code
+- [x] Install and verify Git
+- [x] Create a virtual environment
+- [x] Install core Python dependencies
+- [x] Verify the development environment
+- [x] Record installed dependencies
+
+## Phase 02 — Version Control
+
+- [x] Initialize a local Git repository
+- [x] Configure .gitignore
+- [x] Create the project directory structure
+- [x] Verify academic author identity
+- [x] Finalize the initial README
+- [x] Create the project roadmap
+- [ ] Select an open-source license
+- [ ] Create the initial commit
+- [ ] Create a GitHub repository
+- [ ] Push the initial project version
+
+## Phase 03 — Dataset Preparation
+
+- [ ] Investigate Persian OCR datasets
+- [ ] Review dataset licenses
+- [ ] Select and acquire the dataset
+- [ ] Perform exploratory data analysis
+- [ ] Validate annotations
+- [ ] Create development and test splits
+- [ ] Document dataset limitations
+
+## Phase 04 — Image Preprocessing
+
+- [ ] Implement grayscale conversion
+- [ ] Implement noise reduction
+- [ ] Implement contrast enhancement
+- [ ] Implement thresholding
+- [ ] Implement image resizing
+- [ ] Visualize preprocessing results
+
+## Phase 05 — OCR Implementation
+
+- [ ] Install the Tesseract OCR engine
+- [ ] Configure Persian language data
+- [ ] Implement baseline OCR
+- [ ] Select an alternative OCR model
+- [ ] Implement alternative OCR inference
+- [ ] Compare initial recognition outputs
+
+## Phase 06 — Persian NLP
+
+- [ ] Implement Unicode normalization
+- [ ] Normalize Arabic and Persian characters
+- [ ] Handle whitespace inconsistencies
+- [ ] Handle zero-width non-joiners
+- [ ] Test text normalization
+
+## Phase 07 — Experimental Evaluation
+
+- [ ] Implement Character Error Rate (CER)
+- [ ] Implement Word Error Rate (WER)
+- [ ] Measure inference latency
+- [ ] Evaluate baseline performance
+- [ ] Conduct preprocessing experiments
+- [ ] Conduct normalization experiments
+- [ ] Conduct an ablation study
+- [ ] Perform recognition error analysis
+- [ ] Generate evaluation tables
+- [ ] Generate scientific visualizations
+- [ ] Document findings and limitations
+
+## Phase 08 — Application Development
+
+- [ ] Develop an interactive OCR interface
+- [ ] Implement image upload
+- [ ] Display recognized Persian text
+- [ ] Add preprocessing configuration
+- [ ] Test the application
+
+## Phase 09 — Software Quality
+
+- [ ] Implement unit tests
+- [ ] Implement integration tests
+- [ ] Refactor source code
+- [ ] Add type hints and docstrings
+- [ ] Configure continuous integration
+- [ ] Verify reproducibility
+
+## Phase 10 — Documentation
+
+- [ ] Finalize the English README
+- [ ] Prepare English technical documentation
+- [ ] Prepare the English research report
+- [ ] Prepare the Persian academic report
+- [ ] Prepare the Persian presentation
+- [ ] Organize documentation in Google Drive
+
+## Phase 11 — Academic Portfolio
+
+- [ ] Review the public GitHub repository
+- [ ] Add demonstration screenshots
+- [ ] Publish verified experimental results
+- [ ] Add public research documentation links
+- [ ] Create release v1.0.0
+- [ ] Prepare a CV project description
+- [ ] Prepare an academic interview summary

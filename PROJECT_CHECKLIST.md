@@ -31,10 +31,10 @@
 - [x] Verify academic author identity
 - [x] Finalize the initial README
 - [x] Create the project roadmap
-- [ ] Select an open-source license
-- [ ] Create the initial commit
-- [ ] Create a GitHub repository
-- [ ] Push the initial project version
+- [x] Select an open-source license
+- [x] Create the initial commit
+- [x] Create a GitHub repository
+- [x] Push the initial project version
 
 ## Phase 03 — Dataset Preparation
 

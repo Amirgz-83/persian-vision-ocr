@@ -8,6 +8,41 @@ for development milestones and academic releases.
 
 ## [Unreleased]
 
+### Final Statistical Analysis
+
+- Completed paired statistical analysis on 3,000
+  held-out test images.
+- Performed 10,000 stratified bootstrap iterations.
+- Performed 10,000 paired permutation iterations.
+- Applied Holm correction to three primary CER comparisons.
+- Observed statistically significant CER reductions
+  for image preprocessing, text normalization,
+  and their combination.
+- Achieved 25.3891% relative CER reduction.
+- Achieved 33.2012% relative WER reduction.
+- Recorded a combined CER reduction of 6.8711
+  percentage points.
+- Estimated a 95% confidence interval for the
+  combined CER change of [-7.5578, -6.1928].
+- Identified background-dependent preprocessing effects.
+- Documented inconclusive CER interaction effects.
+- Preserved all original held-out evaluation results.
+- Verified 370 passing automated tests.
+
+### Final Held-out Evaluation
+
+- Completed the frozen evaluation on 3,000 held-out images.
+- Generated 12,000 paired experimental observations.
+- Verified consistency across all 6,000 OCR prediction groups.
+- Reduced corpus CER from 27.0634% to 20.1922%.
+- Reduced corpus WER from 52.7011% to 35.2037%.
+- Achieved approximately 25.39% relative CER reduction.
+- Achieved approximately 33.20% relative WER reduction.
+- Reduced total character errors by 15,678.
+- Increased exact matches from 103 to 297.
+- Documented increased empty predictions and estimated latency.
+- Preserved the frozen protocol without test-based tuning.
+
 ### Ablation Study
 
 - Completed factorial ablation analysis using

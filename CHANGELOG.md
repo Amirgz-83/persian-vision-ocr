@@ -8,6 +8,24 @@ for development milestones and academic releases.
 
 ## [Unreleased]
 
+### Application Service
+
+- Installed and validated Streamlit 1.68.0.
+- Recorded application dependencies.
+- Implemented a modular OCR application service.
+- Added image decoding and input validation.
+- Integrated existing preprocessing and OCR modules.
+- Integrated all Persian normalization presets.
+- Added research configuration and advanced settings.
+- Implemented optional CER and WER evaluation.
+- Added component-level and total service timing.
+- Implemented JSON-compatible result serialization.
+- Added 55 application service tests.
+- Verified 425 passing automated tests.
+- Validated real Tesseract integration using a pilot image.
+- Verified original image and source file preservation.
+- Preserved the frozen research protocol and results.
+
 ### Documentation Synchronization
 
 - Updated README and roadmap to reflect completed experimental research.

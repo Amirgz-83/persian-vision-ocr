@@ -8,6 +8,45 @@ for development milestones and academic releases.
 
 ## [Unreleased]
 
+### Ablation Study
+
+- Completed factorial ablation analysis using
+  32,000 reused development evaluation records.
+- Quantified independent image preprocessing
+  and text normalization effects.
+- Selected bicubic 2x upscaling with PSM 7.
+- Selected N11_conservative_digits as the
+  conservative final normalization policy.
+- Achieved 18.6289% prediction-only corpus CER
+  and 32.8532% corpus WER on the development subset.
+- Recorded 27.92% relative CER reduction.
+- Observed normalization-related CER improvements
+  in 99 images with no observed deterioration
+  across the 1,000 development images.
+
+### Experimental Protocol Freeze
+
+- Established the final four-condition experiment.
+- Defined paired statistical comparisons and
+  confidence interval estimation procedures.
+- Recorded the selected OCR and normalization
+  configurations before held-out testing.
+
+### Combined OCR Evaluation
+
+- Completed 100,000 combined development evaluations
+  using 20 image configurations and five normalization
+  presets.
+- Preserved the original development OCR results.
+- Verified raw metric reproduction, normalization
+  idempotence, and ZWNJ preservation.
+- Achieved 18.1126% symmetric corpus CER with
+  bicubic 2x upscaling, PSM 7, and N13_extended.
+- Achieved 18.5816% prediction-only corpus CER
+  under the same configuration.
+- Distinguished recognition improvements from
+  evaluation-policy-dependent metric reductions.
+
 ### Development Evaluation
 
 - Completed 20,000 OCR observations on 1,000

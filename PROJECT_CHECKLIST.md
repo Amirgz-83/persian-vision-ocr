@@ -100,14 +100,42 @@
 - [x] Complete research documentation
 - [x] Commit and push Phase 04 changes
 
-## Phase 05 — OCR Implementation
 
-- [ ] Install the Tesseract OCR engine
-- [ ] Configure Persian language data
-- [ ] Implement baseline OCR
+## Phase 05 — OCR Models & Persian Text Recognition
+
+- [x] Install Tesseract OCR
+- [x] Install Persian language model
+- [x] Verify OCR engine installation
+- [x] Establish Python integration
+- [x] Record Persian model SHA-256
+- [x] Perform first Persian OCR recognition
+- [x] Implement CER and WER metrics
+- [x] Implement evaluation unit tests
+- [x] Implement modular OCR interface
+- [x] Implement OCR configuration management
+- [x] Compare PSM 6, 7 and 13
+- [x] Evaluate full 100-image pilot subset
+- [x] Generate 300 baseline observations
+- [x] Analyze character and word errors
+- [x] Analyze background-level performance
+- [x] Analyze font and font-size performance
+- [x] Analyze distortion and blur
+- [x] Analyze empty predictions
+- [x] Perform paired PSM comparison
+- [x] Validate metric integrity
+- [x] Remove machine-specific source paths
+- [x] Verify tessdata path portability
+- [x] Verify runtime environment restoration
+- [x] Complete final automated validation (187 tests)
+- [x] Complete research documentation
+- [ ] Commit and push Phase 05 changes
+
+### Optional OCR Model Extension
+
 - [ ] Select an alternative OCR model
 - [ ] Implement alternative OCR inference
-- [ ] Compare initial recognition outputs
+- [ ] Compare OCR model performance
+
 
 ## Phase 06 — Persian NLP
 

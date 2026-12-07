@@ -72,6 +72,7 @@ through systematic and reproducible experiments.
 | WER     | Word Error Rate                       |
 | Latency | Image processing and recognition time |
 
+
 ## Technology Stack
 
 | Technology    | Purpose                                 |
@@ -80,7 +81,7 @@ through systematic and reproducible experiments.
 | OpenCV        | Computer vision and image preprocessing |
 | NumPy         | Numerical computations                  |
 | Pillow        | Image manipulation                      |
-| Tesseract OCR | Proposed baseline OCR engine            |
+| Tesseract OCR | Persian text recognition engine         |
 | PyTesseract   | Python interface to Tesseract           |
 | Pandas        | Dataset and result management           |
 | Matplotlib    | Scientific visualization                |
@@ -268,8 +269,7 @@ Run the following commands from the project root:
 
     python -m pytest tests -v
 
-Current test status: 15 tests passed.
-
+Current test status: 187 tests passed.
 ## Research Progress
 
 - Environment setup: Completed
@@ -280,7 +280,20 @@ Current test status: 15 tests passed.
 - Metadata cleaning: Completed
 - Dataset splitting: Completed
 - Preliminary ground-truth inspection: Completed
-- Image preprocessing: Upcoming
+- Image preprocessing: Completed
+- Tesseract OCR integration: Completed
+- OCR evaluation metrics (CER and WER): Completed
+- Page segmentation mode comparison: Completed
+- Pilot OCR baseline evaluation: Completed
+- Baseline recognition error analysis: Completed
+- OCR runtime and model path portability: Completed
+- Persian NLP and text normalization: Upcoming
+- Comparative preprocessing evaluation: Upcoming
+- Final held-out test evaluation: Upcoming
+- Application development: Upcoming
+- Software quality assurance: Upcoming
+- Final research documentation: Upcoming
+- Academic portfolio preparation: Upcoming
 
 ## Dataset Attribution and Licensing
 
@@ -363,3 +376,171 @@ evidence of improved OCR accuracy.
 
 The held-out test subset is reserved
 for final evaluation.
+
+## Persian OCR Engine
+
+Persian Vision OCR integrates Tesseract OCR through
+a modular Python recognition interface.
+
+### OCR Features
+
+- Persian language recognition using `fas`.
+- Configurable OCR Engine Mode (OEM).
+- Configurable Page Segmentation Mode (PSM).
+- Raw Unicode text preservation.
+- Recognition latency measurement.
+- Character Error Rate (CER).
+- Word Error Rate (WER).
+- Character and word error decomposition.
+- Background, font, and font-size analysis.
+- Dataset and model checksum verification.
+- Support for tessdata directory paths containing spaces.
+- Temporary OCR runtime environment configuration.
+- Exception-safe restoration of runtime settings.
+
+### OCR Setup
+
+1. Install Tesseract OCR 5.x.
+2. Install the Persian language model (`fas.traineddata`).
+3. Copy `configs/config.example.json` to
+   `configs/local_config.json` if a local configuration
+   does not already exist.
+4. Configure the `tesseract_path` and `tessdata_path`
+   settings while preserving the existing dataset paths.
+5. Verify the OCR installation.
+
+The local configuration file is excluded from
+version control.
+
+The OCR subsystem supports tessdata directory paths
+containing spaces without requiring permanent changes
+to system environment variables.
+
+#### Tested Environment
+
+- Operating system: Windows 10
+- Python: 3.12.2
+- Tesseract OCR: 5.5.3.20260724
+- Pytesseract: 0.3.13
+- Leptonica: 1.87.0
+- Language model: Persian (`fas`)
+- Execution device: CPU
+
+#### Verify OCR Installation
+
+    python -m scripts.first_ocr
+
+#### Verify Model Directory Portability
+
+    python -m scripts.verify_ocr_portability
+
+### Pilot OCR Baseline
+
+The baseline experiment evaluated 100 pilot images
+using three page segmentation modes.
+
+| PSM | Corpus CER | Corpus WER |
+| --- | ---------: | ---------: |
+| 6   |   27.4054% |   59.6667% |
+| 7   |   28.6935% |   57.4667% |
+| 13  |   84.2403% |   97.8667% |
+
+#### Experimental Summary
+
+- Evaluated pilot images: 100
+- Page segmentation modes: 3
+- Image-mode observations: 300
+- Timed OCR executions: 900
+- Warm-up executions: 300
+- Consistent predictions: 300/300
+- Pilot manifest checksum verification: Passed
+- Persian model checksum verification: Passed
+
+#### Preliminary Findings
+
+- PSM 6 achieved the lowest corpus CER.
+- PSM 7 achieved the lowest corpus WER.
+- Recognition performance varied across background groups.
+- Character deletions were the dominant character-level
+  error category.
+- Larger annotated font sizes were generally associated
+  with lower recognition error rates.
+
+#### Evaluation Limitations
+
+These results represent exploratory pilot performance
+without external image preprocessing or text normalization.
+
+They do not represent final held-out test performance.
+
+Final OCR configuration selection will be performed
+using the development subset before evaluation on
+the held-out test subset.
+
+### Reproduce OCR Experiments
+
+    python -m scripts.first_ocr
+    python -m scripts.compare_psm
+    python -m scripts.evaluate_baseline
+    python -m scripts.verify_ocr_portability
+
+### Research Evaluation
+
+Corpus CER is the primary proposed selection metric.
+
+Corpus WER, recognition latency, empty predictions,
+and exact-match rates are complementary metrics.
+
+Final recognition configurations will be selected
+using development data before held-out test evaluation.
+
+## Software Testing
+
+The project currently includes 187 passing automated tests.
+
+### Test Coverage Areas
+
+- Dataset metadata validation
+- Reproducible dataset splitting
+- Image loading and validation
+- Image preprocessing algorithms
+- Preprocessing pipeline integration
+- Configuration serialization and reconstruction
+- OCR evaluation metrics (CER and WER)
+- OCR engine configuration
+- Grayscale and color image recognition
+- BGR-to-RGB conversion
+- OCR model directory portability
+- Runtime environment restoration
+- Exception-safe error handling
+
+### Run Automated Tests
+
+    python -m pytest tests -q
+
+### Latest Verified Test Results
+
+| Metric         |       Result |
+| -------------- | -----------: |
+| Total tests    |          187 |
+| Passed tests   |          187 |
+| Failed tests   |            0 |
+| Pass rate      |         100% |
+| Execution time | 1.15 seconds |
+
+All collected tests passed successfully in the
+tested local environment.
+
+### Real-Engine Integration Validation
+
+The Tesseract OCR integration was also validated
+using actual Persian text recognition experiments.
+
+    python -m scripts.verify_ocr_portability
+
+The portability experiment confirmed successful
+recognition using a tessdata directory path containing
+spaces, without changing the recognition output.
+
+Automated test success does not imply complete code
+coverage or perfect OCR recognition accuracy.

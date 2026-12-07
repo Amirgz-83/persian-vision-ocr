@@ -8,6 +8,19 @@ for development milestones and academic releases.
 
 ## [Unreleased]
 
+### Image Upscaling
+
+- Implemented bicubic image upscaling with 2x and 3x scale factors.
+- Added 20 dedicated resizing tests.
+- Increased the project-wide test suite to 370 passing tests.
+- Completed 600 paired pilot upscaling observations.
+- Reduced PSM 7 corpus CER from 28.6935% to 18.6120%
+  using 2x bicubic upscaling.
+- Reduced PSM 7 corpus WER from 57.4667% to 34.3333%.
+- Identified background-dependent upscaling performance.
+- Recorded accuracy-latency trade-offs and increased
+  empty-prediction counts.
+  
 - Completed 4,200 pilot normalization observations
   across 14 presets and three OCR segmentation modes.
 - Implemented symmetric and prediction-only evaluation.
@@ -35,6 +48,20 @@ for development milestones and academic releases.
 - Raw versus normalized OCR evaluation.
 - Development-set comparative experiments.
 - Final held-out test evaluation.
+
+### Preliminary Preprocessing Findings
+
+- Completed 3,400 paired preprocessing OCR observations
+  across 17 presets and two segmentation modes.
+- Verified all 200 historical raw OCR predictions.
+- Achieved consistent predictions across all timed
+  and warm-up OCR executions.
+- Observed no corpus CER improvement over the raw
+  baseline among the evaluated preprocessing presets.
+- Identified improved corpus WER using bilateral
+  filtering with PSM 7.
+- Retained negative experimental findings for
+  scientific analysis and reproducibility.
 
 ## [0.5.0] - Pending Release
 

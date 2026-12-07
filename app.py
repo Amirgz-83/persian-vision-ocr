@@ -5,6 +5,7 @@ import json
 
 import cv2
 import streamlit as st
+import pandas as pd
 
 from src.application import (
     ApplicationConfig, OCRApplication, RESEARCH_CONFIG, decode_image,
@@ -20,6 +21,10 @@ def display_image(image, caption):
     st.image(rgb, caption=caption, use_container_width=True)
 
 
+def preset_label(name):
+    return name.replace("_", " ")
+
+
 def display_text(text):
     safe = html.escape(text)
     st.markdown(
@@ -32,8 +37,12 @@ def display_text(text):
 
 def main():
     st.set_page_config(page_title="Persian Vision OCR", page_icon="🔎", layout="wide")
+    st.markdown("""<style>
+    div[data-testid="stTextArea"] textarea {direction:rtl;text-align:right;font-size:1.1rem;}
+    div[data-testid="stMetric"] {border:1px solid #334155;border-radius:12px;padding:12px;}
+    </style>""", unsafe_allow_html=True)
     st.title("Persian Vision OCR")
-    st.caption("Applied AI research • Computer vision • Persian text recognition")
+    st.caption("Applied AI research • Computer vision • Persian text recognition • v0.8.0 development")
     st.info("Designed for printed Persian text lines. Full-page and handwritten recognition are not validated.")
     with st.sidebar:
         st.header("Recognition settings")
@@ -46,9 +55,9 @@ def main():
         else:
             choices = list(PIPELINE_PRESETS) + list(UPSCALE_PRESETS)
             preprocessing = st.selectbox("Image preprocessing", choices,
-                                        index=choices.index(RESEARCH_CONFIG.preprocessing))
+                                        index=choices.index(RESEARCH_CONFIG.preprocessing), format_func=preset_label)
             normalization = st.selectbox("Text normalization", list(NORMALIZATION_PRESETS),
-                                         index=list(NORMALIZATION_PRESETS).index(RESEARCH_CONFIG.normalization))
+                                         index=list(NORMALIZATION_PRESETS).index(RESEARCH_CONFIG.normalization), format_func=preset_label)
             oem = st.selectbox("OCR engine mode (OEM)", [0, 1, 2, 3], index=1,
                                help="Legacy modes require compatible trained data.")
             psm = st.selectbox("Page segmentation mode (PSM)", list(range(3, 14)), index=4)
@@ -58,7 +67,8 @@ def main():
         st.divider()
         st.caption("Local processing · No external OCR API")
         st.caption("Author: Amirhossein Goudarzi")
-    work, research = st.tabs(["Recognition workspace", "Research evidence"])
+        st.markdown("[GitHub repository](https://github.com/Amirgz-83/persian-vision-ocr) · [Research release](https://github.com/Amirgz-83/persian-vision-ocr/releases/tag/v0.7.0)")
+    work, research, about = st.tabs(["Recognition workspace", "Research dashboard", "About"])
     with work:
         uploaded = st.file_uploader("Upload a Persian text image", type=["png", "jpg", "jpeg", "tif", "tiff", "bmp"],
                                     help="Single-frame image, up to 20 MiB and 4 million input pixels.")
@@ -80,7 +90,11 @@ def main():
                 st.session_state.pop("ocr_result", None)
                 st.error(str(exc))
             else:
-                left, right = st.columns(2)
+                preview = st.radio("Image preview layout", ["Side by side", "Full width"], horizontal=True)
+                if preview == "Side by side":
+                    left, right = st.columns(2)
+                else:
+                    left, right = st.container(), st.container()
                 with left:
                     display_image(image, f"Original • {image.shape[1]} × {image.shape[0]} px")
                 if st.button("Run OCR", type="primary"):
@@ -115,9 +129,23 @@ def main():
                     st.caption("Single interactive execution; excludes upload decoding and browser rendering. Not the repeated research benchmark.")
                     st.subheader("Optional accuracy evaluation")
                     if result.raw_metrics is not None and result.normalized_metrics is not None:
+                        for col, key, label in zip(st.columns(2), ("cer_percent", "wer_percent"), ("CER", "WER")):
+                            before = result.raw_metrics[key]
+                            after = result.normalized_metrics[key]
+                            delta = after - before
+                            if round(delta, 2) == 0:
+                                delta_text = "0.00 pp vs raw"
+                                delta_color = "off"
+                            else:
+                                delta_text = f"{delta:+.2f} pp vs raw"
+                                delta_color = "inverse"
+                            col.metric(
+                                f"Normalized {label}", f"{after:.2f}%",
+                                delta_text, delta_color=delta_color,
+                            )
                         st.table({"Metric": ["CER (%)", "WER (%)"],
-                                  "Raw": [result.raw_metrics[k] for k in ("cer_percent", "wer_percent")],
-                                  "Normalized": [result.normalized_metrics[k] for k in ("cer_percent", "wer_percent")]})
+                                  "Raw": [f"{result.raw_metrics[k]:.4f}" for k in ("cer_percent", "wer_percent")],
+                                  "Normalized": [f"{result.normalized_metrics[k]:.4f}" for k in ("cer_percent", "wer_percent")]})
                         st.caption("Prediction-only policy: reference unchanged apart from standard metric preparation. Lower is better; insertion errors can produce rates above 100%.")
                     else:
                         st.caption("Provide reference text and run OCR to calculate CER and WER.")
@@ -137,12 +165,26 @@ def main():
         b.metric("Relative WER reduction", "33.20%")
         c.metric("Held-out images", "3,000")
         st.table({"Metric": ["Corpus CER (%)", "Corpus WER (%)", "Empty predictions", "Exact matches", "Mean estimated latency (ms)"],
-                  "Baseline": [27.063356, 52.701051, 315, 103, 44.016031],
-                  "Combined": [20.192223, 35.203662, 368, 297, 61.359012]})
+                  "Baseline": ["27.0634", "52.7011", "315", "103", "44.0160"],
+                  "Combined": ["20.1922", "35.2037", "368", "297", "61.3590"]})
+        st.subheader("Held-out error rates (%)")
+        st.bar_chart(pd.DataFrame({"Baseline": [27.063356, 52.701051], "Combined": [20.192223, 35.203662]}, index=["CER", "WER"]), stack=False)
+        st.subheader("Background-specific CER (%)")
+        st.bar_chart(pd.DataFrame
+        ({"Baseline": [13.945611, 38.343966, 47.693452], "Combined": [5.109802, 32.569477, 46.275385]}, index=["Plain", "Noisy", "Texture"]), stack=False)
+        st.caption("Background comparisons are exploratory; the texture-specific image effect was inconclusive.")
         st.write("Combined CER change: −6.8711 percentage points (95% paired bootstrap CI: −7.5578 to −6.1928). All three primary CER comparisons remained significant after Holm correction.")
         st.warning("Accuracy gains coexist with increased latency and empty predictions. Results are specific to one printed text-line dataset and one pretrained engine. No new OCR model was trained.")
         st.markdown("[Research release and source code](https://github.com/Amirgz-83/persian-vision-ocr/releases/tag/v0.7.0)")
         st.caption("Research results are historical measurements, not live application metrics.")
+
+    with about:
+        st.header("About Persian Vision OCR")
+        st.write("Academic research and engineering project by Amirhossein Goudarzi. The application integrates OpenCV image processing, pretrained Tesseract OCR and Persian Unicode normalization.")
+        st.info("Validated scope: printed Persian text lines. Advanced settings are exploratory. Application outputs do not modify the frozen research protocol or historical results.")
+        st.write("Images are processed locally. No external OCR API is used.")
+        st.markdown("[Source code](https://github.com/Amirgz-83/persian-vision-ocr) · [Research milestone v0.7.0](https://github.com/Amirgz-83/persian-vision-ocr/releases/tag/v0.7.0)")
+        st.caption("Original source code: MIT. Third-party datasets and models have separate licensing terms.")
 
 
 if __name__ == "__main__":

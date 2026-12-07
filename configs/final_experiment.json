@@ -1,0 +1,111 @@
+{
+  "project": "Persian Vision OCR",
+  "protocol_version": "1.0",
+  "freeze_date": "2026-12-07",
+  "status": "frozen_before_test",
+  "dataset": "IDPL-PFOD",
+  "selection_partition": "development",
+  "evaluation_partition": "test",
+  "expected_test_images": 3000,
+  "test_manifest_sha256": "782c702901cd8198cc4b60edf3e847a30dd9bd600cd7e68d15c0dd9157ed4201",
+  "expected_background_distribution": {
+    "plain": 1505,
+    "noisy": 1194,
+    "texture": 301
+  },
+  "ocr": {
+    "engine": "Tesseract",
+    "version": "5.5.3.20260724",
+    "language": "fas",
+    "oem": 1,
+    "psm": 7,
+    "timeout_seconds": 30,
+    "model_sha256": "db1c0a91208aff00d3cf1ed2c1d23f76419afd5f024688b4f71adc3f2ce4a505"
+  },
+  "preprocessing": {
+    "baseline": "P00_raw",
+    "selected": "U01_cubic_2x",
+    "scale": 2,
+    "interpolation": "INTER_CUBIC"
+  },
+  "normalization": {
+    "selected_preset": "N11_conservative_digits",
+    "unicode_nfc": true,
+    "map_arabic_persian": true,
+    "digit_mode": "persian",
+    "remove_diacritics": false,
+    "normalize_whitespace": false,
+    "zwnj_mode": "preserve",
+    "remove_tatweel": false,
+    "remove_directional_marks": false
+  },
+  "conditions": {
+    "A_baseline": {
+      "preprocessing": "P00_raw",
+      "normalization": "N00_raw"
+    },
+    "B_image_only": {
+      "preprocessing": "U01_cubic_2x",
+      "normalization": "N00_raw"
+    },
+    "C_text_only": {
+      "preprocessing": "P00_raw",
+      "normalization": "N11_conservative_digits"
+    },
+    "D_combined": {
+      "preprocessing": "U01_cubic_2x",
+      "normalization": "N11_conservative_digits"
+    }
+  },
+  "evaluation": {
+    "primary_metric": "corpus_cer",
+    "secondary_metric": "corpus_wer",
+    "primary_policy": "prediction_only",
+    "secondary_policy": "symmetric",
+    "strip_trailing_cr_lf": true,
+    "preserve_reference_annotations": true,
+    "retain_empty_predictions": true,
+    "exclude_failed_recognitions_silently": false
+  },
+  "benchmark": {
+    "ocr_timed_repetitions": 3,
+    "ocr_warmup_repetitions": 1,
+    "preprocessing_timed_repetitions": 20,
+    "normalization_timed_repetitions": 20,
+    "latency_summary": "median",
+    "accuracy_prediction": "first_timed_run",
+    "randomize_execution_order": true
+  },
+  "statistical_analysis": {
+    "paired": true,
+    "resampling_unit": "image",
+    "bootstrap_iterations": 10000,
+    "bootstrap_stratification": "background_group",
+    "confidence_level": 0.95,
+    "significance_level": 0.05,
+    "hypothesis_test": "paired_permutation",
+    "permutation_iterations": 10000,
+    "alternative": "two_sided",
+    "multiple_comparison_correction": "holm",
+    "primary_cer_comparisons": ["B_vs_A", "C_vs_A", "D_vs_A"],
+    "random_seed": 42
+  },
+  "selection_evidence": {
+    "development_images": 1000,
+    "baseline_cer_percent": 25.844142,
+    "image_only_cer_percent": 18.768051,
+    "text_only_cer_percent": 25.732553,
+    "combined_cer_percent": 18.628893,
+    "combined_wer_percent": 32.853237,
+    "relative_cer_reduction_percent": 27.918318,
+    "normalization_improved_images": 99,
+    "normalization_unchanged_images": 901,
+    "normalization_worsened_images": 0
+  },
+  "restrictions": {
+    "test_based_parameter_tuning": false,
+    "test_based_model_selection": false,
+    "overwrite_raw_results": false,
+    "publish_raw_dataset": false
+  }
+}

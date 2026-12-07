@@ -6,7 +6,7 @@
 ![Computer Vision](https://img.shields.io/badge/Computer%20Vision-OpenCV-green)
 ![NLP](https://img.shields.io/badge/NLP-Persian-orange)
 ![OCR](https://img.shields.io/badge/OCR-Tesseract-red)
-![Local Tests](https://img.shields.io/badge/Local%20Tests-370%20Passed-brightgreen)
+![Local Tests](https://img.shields.io/badge/Local%20Tests-425%20Passed-brightgreen)
 ![License](https://img.shields.io/badge/License-MIT-blue)
 ![Status](https://img.shields.io/badge/Status-In%20Development-yellow)
 
@@ -26,7 +26,93 @@ Tesseract OCR interface, 14 Persian text normalization presets, and
 reproducible statistical evaluation.
 
 The held-out experiment and statistical analysis are complete. The
-application and final academic deliverables remain under development.
+interactive application and its performance benchmark are implemented and validated locally.
+Additional software quality assurance and final academic deliverables remain pending.
+
+## Interactive Application (v0.8.0 milestone)
+
+The local Streamlit interface provides Research and Advanced modes, image upload
+and validation, original/processed previews, right-to-left Persian output, optional
+reference-based CER/WER, service timing, and UTF-8 TXT/JSON exports. The research
+dashboard presents historical held-out results rather than live application metrics.
+
+After installing the dependencies and configuring Tesseract with `fas.traineddata`
+(see Installation below), run from the project root:
+
+```bash
+python -m streamlit run app.py
+```
+
+Open the local URL printed by Streamlit. The application does not require the
+research dataset for recognition of user-provided images. Research mode uses
+`U01_cubic_2x`, `N11_conservative_digits`, OEM 1 and PSM 7. Advanced settings are
+exploratory. The supported scope is printed Persian text lines, not validated
+full-page or handwritten recognition.
+
+### Original demonstration
+
+![Recognition workspace](assets/screenshots/01_Recognition_Workspace.png)
+
+The screenshot records a development build using the original synthetic Persian
+text-line image, not a held-out dataset image. To reproduce this demonstration,
+load [persian_demo.png](assets/demo/persian_demo.png), select Advanced mode,
+`P00_raw`, `N11_conservative_digits`, OEM 1 and PSM 7, and enter the
+[reference text](assets/demo/persian_demo_reference.txt).
+
+![Research dashboard](assets/screenshots/02_Research_Dashboard.png)
+
+The diagnostic comparison below uses one self-authored image (914 × 64 pixels),
+with Persian language, OEM 1 and N11 fixed. These are exploratory single runs.
+
+| Condition | Image processing | PSM | Normalized CER | Normalized WER |
+| --- | --- | ---: | ---: | ---: |
+| Research | Bicubic 2× | 7 | 100% | 100% |
+| D01 | Raw | 7 | 0% | 0% |
+| D02 | Raw | 6 | 0% | 0% |
+| D03 | Bicubic 2× | 6 | 100% | 100% |
+| D04 | Raw | 13 | 3.7736% | 10% |
+
+The two upscaled runs returned empty predictions. In D04, normalization reduced
+CER from 5.6604% and WER from 20%. Zero error in D01 and D02 is a single-image
+result under the evaluation policy, not an overall accuracy claim. The frozen
+research configuration remains unchanged. See [demo evidence](assets/demo/README.md)
+and [failure screenshot](assets/screenshots/04_Research_Mode_Failure.png).
+
+### Application service benchmark
+
+A separate CPU benchmark used 100 pilot images, two configurations, five timed
+repetitions and one warm-up per image/configuration (1,000 timed and 200 warm-up
+executions). Reference-based evaluation was enabled; prediction consistency was
+1,000/1,000 against warm-up and source preservation checks passed.
+
+| Metric (ms) | Baseline | Research |
+| --- | ---: | ---: |
+| Mean service latency | 45.3484 | 61.8715 |
+| Median service latency | 45.0823 | 60.4421 |
+| P95 service latency | 56.1012 | 77.1536 |
+| Mean file-to-result latency | 46.3307 | 62.8340 |
+| Mean OCR latency | 45.0493 | 61.3494 |
+| Mean normalization latency | 0.0048 | 0.0248 |
+
+Baseline uses P00_raw/N00_raw; Research uses U01_cubic_2x/N11_conservative_digits;
+both use fas, OEM 1 and PSM 7. Mean service latency increased by approximately
+36.4%, with OCR accounting for approximately 99.16% of research-mode service
+latency. Measurements exclude browser rendering, upload transmission, export and
+initial engine construction. They are hardware-specific and not independent
+accuracy evidence or user-perceived response times.
+
+Benchmark environment: Windows 10, Intel Core i5-9400F, 16 GB RAM, Python 3.12.2.
+To reproduce after preparing the matching pilot dataset, model and protocol,
+use `python -m scripts.benchmark_application` (preserve original outputs first).
+The benchmark predates the two demo-generation dependencies added subsequently.
+
+| Application milestone | Commit |
+| --- | --- |
+| Service implementation | `12cfeb7` |
+| Streamlit interface | `d2f8b2d` |
+| Interface refinement | `2be3e78` |
+| Performance benchmark | `719d4a4` |
+| Original demonstration | `ada2b64` |
 
 ## Current Research Milestones
 
@@ -38,12 +124,13 @@ application and final academic deliverables remain under development.
 | Pilot preprocessing observations   |           1,700 |
 | Full pilot OCR observations        |             300 |
 | Preliminary PSM observations       |              18 |
-| Passing automated tests            |             370 |
+| Passing automated tests            |             425 |
 | Normalization presets | 14 |
 | Development OCR observations | 20,000 |
 | Combined development records | 100,000 |
 | Held-out test images | 3,000 |
 | Held-out paired observations | 12,000 |
+| Timed application benchmark executions | 1,000 |
 
 The preprocessing and OCR observations represent experimental
 conditions rather than independent dataset images.
@@ -91,7 +178,7 @@ not simultaneous intervals. Monte Carlo p-values are not zero.
 - Conventional preprocessing did not improve overall pilot CER; bicubic 2× was selected through development screening.
 - Background-dependent effects were exploratory; the texture-specific image effect and primary CER interaction were inconclusive.
 - H1 and H2 are supported; H3 has exploratory support; H4 was not evaluated; H5 has partial descriptive support.
-- Results are limited to this printed Persian text-line dataset and pretrained OCR model. No new OCR model was trained, and external generalization is unverified.
+- Results are limited to this printed Persian text-line dataset and pretrained OCR model. No new OCR model was trained, and external generalization is not established by the single-image demonstration.
 - Potential dependencies between images and sign-flip exchangeability assumptions limit statistical interpretation.
 
 ### Research traceability
@@ -441,6 +528,9 @@ Raw and normalized recognition results are reported separately.
 | Pytest        | Automated testing                       |
 | Jupyter       | Experimental analysis                   |
 | Git           | Version control                         |
+| Streamlit | Interactive local interface |
+| PyArrow | Application dependency |
+| Arabic Reshaper / Python BiDi | Original demo image rendering fallback |
 
 ## Tested Environment
 
@@ -452,6 +542,10 @@ Raw and normalized recognition results are reported separately.
 | Pytesseract      | 0.3.13         |
 | Leptonica        | 1.87.0         |
 | Execution device | CPU            |
+| Streamlit | 1.68.0 |
+| PyArrow | 26.0.1 |
+| Arabic Reshaper | 3.1.0 |
+| Python BiDi | 0.6.12 |
 
 Python dependencies are recorded in `requirements.txt`.
 
@@ -614,12 +708,20 @@ retuned using the reported test results.
 
     persian-vision-ocr/
     |
+    |-- app.py
+    |-- .streamlit/
+    |   `-- config.toml
+    |-- assets/
+    |   |-- demo/
+    |   `-- screenshots/
     |-- configs/
     |   |-- config.example.json
     |   `-- final_experiment.json
     |
     |-- scripts/
-    |   `-- Research and validation scripts
+    |   |-- benchmark_application.py
+    |   |-- create_demo_image.py
+    |   `-- Other research and validation scripts
     |
     |-- src/
     |   |-- __init__.py
@@ -634,7 +736,8 @@ retuned using the reported test results.
     |   |-- metrics.py
     |   |-- normalization.py
     |   |-- normalization_presets.py
-    |   `-- resizing.py
+    |   |-- resizing.py
+    |   `-- application.py
     |
     |-- tests/
     |   |-- test_metadata.py
@@ -644,7 +747,8 @@ retuned using the reported test results.
     |   |-- test_metrics.py
     |   |-- test_ocr.py
     |   |-- test_normalization.py
-    |   `-- test_resizing.py
+    |   |-- test_resizing.py
+    |   `-- test_application.py
     |
     |-- .gitignore
     |-- check_environment.py
@@ -666,7 +770,7 @@ configuration templates, and project documentation.
 ## Software Testing
 
 The latest verified automated test suite contains
-370 passing tests.
+425 passing tests.
 
 ### Test Coverage Areas
 
@@ -685,6 +789,7 @@ The latest verified automated test suite contains
 - Exception-safe error handling
 - Persian Unicode normalization and presets
 - Bicubic image resizing
+- Application service orchestration, validation and serialization (55 tests)
 
 ### Run Tests
 
@@ -694,14 +799,17 @@ The latest verified automated test suite contains
 
 | Metric               |       Result |
 | -------------------- | -----------: |
-| Total tests          |          370 |
-| Passed tests         |          370 |
+| Total tests          |          425 |
+| Passed tests         |          425 |
 | Failed tests         |            0 |
 | Pass rate            |         100% |
-| Local execution time | 1.23 seconds |
+| Local execution time | 1.58 seconds |
 
 Passing automated tests do not imply complete code
 coverage or perfect recognition accuracy.
+
+The latest local test run passed all 425 tests; `pip check` reported no broken requirements.
+Streamlit acceptance checks were manual, not automated browser tests.
 
 Code coverage measurement and continuous integration
 remain planned software quality tasks.
@@ -757,7 +865,9 @@ and held-out test evaluation.
 | Development-set configuration selection | Completed |
 | Final held-out test evaluation | Completed |
 | Final statistical analysis | Completed |
-| Interactive application                 | Planned     |
+| Interactive application                 | Completed   |
+| Application service benchmark | Completed |
+| Academic demonstration and failure analysis | Completed |
 | Additional software quality validation  | Planned     |
 | Final research documentation            | Planned     |
 | Academic portfolio preparation          | Ongoing     |
@@ -810,6 +920,8 @@ Current documentation areas include:
 - Persian normalization, pilot upscaling and development screening
 - Combined evaluation and factorial ablation
 - Frozen held-out evaluation and final statistical analysis
+- Application architecture and performance benchmark
+- Original demonstration and exploratory failure analysis
 
 English technical and research documentation,
 Persian academic reporting, and presentation

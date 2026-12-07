@@ -42,7 +42,7 @@ def main():
     div[data-testid="stMetric"] {border:1px solid #334155;border-radius:12px;padding:12px;}
     </style>""", unsafe_allow_html=True)
     st.title("Persian Vision OCR")
-    st.caption("Applied AI research • Computer vision • Persian text recognition • v0.8.0 development")
+    st.caption("Applied AI research • Computer vision • Persian text recognition • v0.8.0")
     st.info("Designed for printed Persian text lines. Full-page and handwritten recognition are not validated.")
     with st.sidebar:
         st.header("Recognition settings")

@@ -2,7 +2,7 @@
 
 **Author:** Amirhossein Goudarzi
 **Project Type:** Academic Research and Portfolio
-**Project Status:** In Development — Experimental research complete; application development next
+**Project Status:** In Development — Experimental research and application implementation complete; v0.8.0 publication pending; Phase 09 next
 
 ## Phase 00 — Research Planning
 
@@ -244,10 +244,10 @@
 - [ ] Update academic portfolio evidence
 - [x] Complete automated validation
 - [x] Commit and push Phase 07 experimental code (`19d885e`)
-- [ ] Commit and push Phase 07 documentation synchronization
+- [x] Commit and push Phase 07 documentation synchronization (`1748daa`)
 - [x] Archive 60 experimental files in private Drive (author-confirmed)
 - [ ] Confirm final versions and commit references in private reports and registers
-- [ ] Publish development milestone v0.7.0
+- [x] Publish development milestone v0.7.0 (pre-release)
 
 Research computation is complete. Release publication, private-document
 verification and additional quality checks are tracked separately. H4 was
@@ -255,29 +255,32 @@ not evaluated; the alternative OCR engine remains optional.
 
 ## Phase 08 — Application Development
 
-- [ ] Define application requirements
-- [ ] Design application architecture
-- [ ] Develop an interactive OCR interface
-- [ ] Implement image upload
-- [ ] Implement input image validation
-- [ ] Display the original image
-- [ ] Display preprocessed images
-- [ ] Display raw Persian OCR output
-- [ ] Display normalized Persian OCR output
-- [ ] Support right-to-left Persian text
-- [ ] Add preprocessing configuration
-- [ ] Add normalization configuration
-- [ ] Add OCR configuration
-- [ ] Display processing latency
-- [ ] Implement text export functionality
-- [ ] Implement application error handling
-- [ ] Test the application
-- [ ] Prepare demonstration screenshots
-- [ ] Prepare an academic demonstration
-- [ ] Update README and CHANGELOG
-- [ ] Update application documentation
-- [ ] Update academic portfolio evidence
-- [ ] Commit and push Phase 08 changes
+- [x] Define application requirements
+- [x] Design application architecture
+- [x] Develop an interactive OCR interface
+- [x] Implement image upload
+- [x] Implement input image validation
+- [x] Display the original image
+- [x] Display preprocessed images
+- [x] Display raw Persian OCR output
+- [x] Display normalized Persian OCR output
+- [x] Support right-to-left Persian text
+- [x] Add preprocessing configuration
+- [x] Add normalization configuration
+- [x] Add OCR configuration
+- [x] Display processing latency
+- [x] Implement text export functionality
+- [x] Implement application error handling
+- [x] Test the application (425 local tests; manual UI acceptance)
+- [x] Benchmark application service on 100 pilot images (1,000 timed executions)
+- [x] Verify prediction consistency and source preservation
+- [x] Record original demo diagnostics, including unsuccessful runs
+- [x] Prepare demonstration screenshots
+- [x] Prepare an academic demonstration
+- [x] Update README and CHANGELOG- [x] Update application documentation (author-confirmed private architecture and benchmark reports)
+- [x] Update academic portfolio evidence
+- [x] Commit and push implementation, benchmark and demo (`ada2b64`)
+- [x] Commit and push Phase 08 changes
 - [ ] Publish development milestone v0.8.0
 
 ## Phase 09 — Software Quality & Reproducibility

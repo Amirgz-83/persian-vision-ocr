@@ -8,7 +8,37 @@ for development milestones and academic releases.
 
 ## [Unreleased]
 
+- Additional quality assurance, clean-install reproduction and CI.
+- Final academic deliverables and public release review.
+
+## [0.8.0] - Application Development Milestone
+
+Release publication is tracked separately in the project checklist.
+
+### Academic Demonstration
+
+Implementation commit: `ada2b64`.
+
+- Added a self-authored Persian text-line image and reference transcription.
+- Added demo generation with RAQM or Arabic Reshaper / Python BiDi fallback.
+- Recorded demo dependencies and public screenshots without redistributing the dataset.
+- Documented five exploratory configurations, including empty predictions in both 2× runs.
+- Recorded zero CER and WER for two raw-image configurations on this single image.
+- Preserved diagnostic failures and separated them from held-out results.
+- Verified 425 passing tests (1.58 s) and no broken requirements.
+
+### Interactive Interface
+
+Implementation commits: `d2f8b2d`, `2be3e78`.
+
+- Added local Streamlit Research and Advanced modes, image previews and Persian RTL display.
+- Added optional reference-based evaluation, timing, UTF-8 TXT and JSON export.
+- Added research dashboard and About page, grouped charts and neutral zero-delta coloring.
+- Manually validated the interface and exports.
+
 ### Application Performance Benchmark
+
+Implementation commit: `719d4a4`.
 
 - Benchmarked the application service on 100 pilot images.
 - Completed 1,000 timed executions and 200 warm-up executions.
@@ -21,6 +51,8 @@ for development milestones and academic releases.
 - Preserved the frozen research protocol and historical results.
 
 ### Application Service
+
+Implementation commit: `12cfeb7`.
 
 - Installed and validated Streamlit 1.68.0.
 - Recorded application dependencies.
@@ -37,6 +69,10 @@ for development milestones and academic releases.
 - Validated real Tesseract integration using a pilot image.
 - Verified original image and source file preservation.
 - Preserved the frozen research protocol and results.
+
+## [0.7.0] - Research Milestone
+
+Tagged research snapshot: `1748daa`. Historical development entries below cover work leading to this milestone, including intervening normalization and preprocessing work.
 
 ### Documentation Synchronization
 
@@ -181,12 +217,6 @@ Runner commit: `9335706`; frozen protocol: `dcb6655`.
   for PSM 6 on the pilot subset.
 - Identified evaluation-policy-dependent effects of
   ZWNJ removal.
-
-### Planned
-
-- Interactive OCR application and direct end-to-end benchmarking.
-- Additional quality assurance, clean-install reproduction and CI.
-- Final academic deliverables and public release review.
 
 ### Preliminary Preprocessing Findings
 

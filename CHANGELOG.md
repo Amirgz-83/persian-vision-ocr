@@ -8,7 +8,15 @@ for development milestones and academic releases.
 
 ## [Unreleased]
 
+### Documentation Synchronization
+
+- Updated README and roadmap to reflect completed experimental research.
+- Recorded research commit traceability and reproduction commands.
+- Preserved historical measurements and distinguished pending publication tasks.
+
 ### Final Statistical Analysis
+
+Implementation commit: `19d885e`
 
 - Completed paired statistical analysis on 3,000
   held-out test images.
@@ -24,12 +32,16 @@ for development milestones and academic releases.
   percentage points.
 - Estimated a 95% confidence interval for the
   combined CER change of [-7.5578, -6.1928].
-- Identified background-dependent preprocessing effects.
+- Identified exploratory background-dependent preprocessing effects.
+- Recorded Holm-adjusted primary p-values of approximately 0.000300.
+- Documented inconclusive texture-specific preprocessing effects.
 - Documented inconclusive CER interaction effects.
 - Preserved all original held-out evaluation results.
 - Verified 370 passing automated tests.
 
 ### Final Held-out Evaluation
+
+Runner commit: `9335706`; frozen protocol: `dcb6655`.
 
 - Completed the frozen evaluation on 3,000 held-out images.
 - Generated 12,000 paired experimental observations.
@@ -70,7 +82,7 @@ for development milestones and academic releases.
 ### Combined OCR Evaluation
 
 - Completed 100,000 combined development evaluations
-  using 20 image configurations and five normalization
+  using 20 image/PSM configurations and five normalization
   presets.
 - Preserved the original development OCR results.
 - Verified raw metric reproduction, normalization
@@ -108,6 +120,19 @@ for development milestones and academic releases.
 - Identified background-dependent upscaling performance.
 - Recorded accuracy-latency trade-offs and increased
   empty-prediction counts.
+
+### Research Planning Revisions
+
+- Revised English and Persian research proposals.
+- Refined experimental design and research hypotheses.
+- Established documentation version management.
+- Created a research progress log.
+- Created an academic portfolio evidence register.
+
+### Persian Text Normalization
+
+- Implemented 14 configurable normalization presets and 163 normalization/preset tests.
+- Reached 350 passing tests at the Phase 06 milestone.
 - Completed 4,200 pilot normalization observations
   across 14 presets and three OCR segmentation modes.
 - Implemented symmetric and prediction-only evaluation.
@@ -129,12 +154,9 @@ for development milestones and academic releases.
 
 ### Planned
 
-- Persian-specific Unicode normalization.
-- Arabic-Persian character mapping.
-- Configurable text normalization policies.
-- Raw versus normalized OCR evaluation.
-- Development-set comparative experiments.
-- Final held-out test evaluation.
+- Interactive OCR application and direct end-to-end benchmarking.
+- Additional quality assurance, clean-install reproduction and CI.
+- Final academic deliverables and public release review.
 
 ### Preliminary Preprocessing Findings
 
@@ -150,9 +172,9 @@ for development milestones and academic releases.
 - Retained negative experimental findings for
   scientific analysis and reproducibility.
 
-## [0.5.0] - Pending Release
+## [0.5.0] - Historical Milestone (Release Publication Unverified)
 
-Initial versioned research milestone.
+Initial versioned research milestone at `92ee424`. Local tag was recorded; remote tag and GitHub release publication remain unverified. Historical limitations below describe that snapshot, not the current project.
 
 This version consolidates the completed dataset,
 preprocessing, and Persian OCR infrastructure.
@@ -176,13 +198,6 @@ preprocessing, and Persian OCR infrastructure.
 - OCR runtime environment management.
 - Model directory portability validation.
 - Automated OCR and metric tests.
-- Configurable Persian text normalization module.
-- Unicode NFC and Arabic-Persian character mapping.
-- Optional digit, diacritic, whitespace, directional
-  mark, Tatweel, and ZWNJ handling.
-- Fourteen experimental normalization presets.
-- 163 normalization and preset unit tests.
-- 350 passing tests across the project.
 
 ### Research Results
 
@@ -202,13 +217,7 @@ preprocessing, and Persian OCR infrastructure.
 - Documented preliminary OCR findings and limitations.
 - Established versioning and documentation standards.
 
-- Revised English and Persian research proposals.
-- Refined experimental design and research hypotheses.
-- Established documentation version management.
-- Created a research progress log.
-- Created an academic portfolio evidence register.
-
-### Known Limitations
+### Known Limitations at v0.5.0
 
 - Final held-out test evaluation is pending.
 - Persian text normalization is not yet implemented.
@@ -220,7 +229,7 @@ preprocessing, and Persian OCR infrastructure.
 ## Historical Development
 
 The following milestones were completed before the
-first versioned release.
+initial versioned milestone.
 
 ### Persian OCR Implementation
 

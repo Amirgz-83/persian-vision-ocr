@@ -2,15 +2,15 @@
 
 **Author:** Amirhossein Goudarzi
 **Project Type:** Academic Research and Portfolio
-**Project Status:** In Development
+**Project Status:** In Development — Experimental research complete; application development next
 
 ## Phase 00 — Research Planning
 
 - [x] Define the research topic
 - [x] Define academic and portfolio objectives
 - [x] Define the research question
-- [ ] Finalize the research hypotheses
-- [ ] Finalize the research proposal
+- [x] Finalize the research hypotheses
+- [x] Finalize the research proposal
 
 ## Phase 01 — Environment Setup
 
@@ -152,38 +152,38 @@
 - [x] Finalize the research hypotheses
 - [x] Record verified academic milestones
 - [ ] Complete repository publication review
-- [ ] Commit and push governance documentation
-- [ ] Create annotated Git tag v0.5.0
+- [x] Commit and push governance documentation
+- [x] Create annotated Git tag v0.5.0
 - [ ] Publish GitHub release v0.5.0
 
 ## Phase 06 — Persian NLP & Text Normalization
 
-- [ ] Analyze Unicode character frequencies
-- [ ] Inspect reference and prediction code points
-- [ ] Identify Arabic-Persian character variations
-- [ ] Define conservative normalization policies
-- [ ] Implement Unicode NFC normalization
-- [ ] Implement Arabic-Persian character mapping
-- [ ] Implement configurable digit normalization
-- [ ] Implement configurable diacritic handling
-- [ ] Implement whitespace normalization
-- [ ] Implement zero-width non-joiner handling
-- [ ] Implement configurable text normalization pipeline
-- [ ] Define normalization presets
-- [ ] Verify preservation of original OCR predictions
-- [ ] Verify normalization idempotence
-- [ ] Implement normalization unit tests
-- [ ] Evaluate saved pilot OCR predictions
-- [ ] Compare raw and normalized CER
-- [ ] Compare raw and normalized WER
-- [ ] Perform paired recognition error analysis
-- [ ] Document normalization limitations
-- [ ] Complete automated validation
-- [ ] Update README and CHANGELOG
+- [x] Analyze Unicode character frequencies
+- [x] Inspect reference and prediction code points
+- [x] Identify Arabic-Persian character variations
+- [x] Define conservative normalization policies
+- [x] Implement Unicode NFC normalization
+- [x] Implement Arabic-Persian character mapping
+- [x] Implement configurable digit normalization
+- [x] Implement configurable diacritic handling
+- [x] Implement whitespace normalization
+- [x] Implement zero-width non-joiner handling
+- [x] Implement configurable text normalization pipeline
+- [x] Define normalization presets
+- [x] Verify preservation of original OCR predictions
+- [x] Verify normalization idempotence
+- [x] Implement normalization unit tests
+- [x] Evaluate saved pilot OCR predictions
+- [x] Compare raw and normalized CER
+- [x] Compare raw and normalized WER
+- [x] Perform paired recognition error analysis
+- [x] Document normalization limitations
+- [x] Complete automated validation
+- [x] Update README and CHANGELOG
 - [ ] Update technical documentation
 - [ ] Update experimental research reports
 - [ ] Update academic portfolio evidence
-- [ ] Commit and push Phase 06 changes
+- [x] Commit and push Phase 06 changes
 - [ ] Publish development milestone v0.6.0
 
 ## Phase 07 — Experimental Evaluation & Research
@@ -200,49 +200,58 @@
 
 ### Controlled Comparative Experiments
 
-- [ ] Verify frozen experimental partitions
-- [ ] Verify dataset and model checksums
-- [ ] Define experimental configuration matrix
-- [ ] Screen preprocessing presets using pilot data
-- [ ] Compare PSM 6 and PSM 7
-- [ ] Evaluate preprocessing accuracy
-- [ ] Investigate image upscaling as an additional condition
-- [ ] Evaluate Persian text normalization
-- [ ] Conduct controlled ablation experiments
-- [ ] Evaluate candidate configurations on development data
-- [ ] Analyze computational performance
-- [ ] Perform paired statistical comparisons
-- [ ] Estimate uncertainty and confidence intervals
-- [ ] Analyze background-dependent recognition performance
-- [ ] Analyze font and font-size performance
-- [ ] Select final experimental configurations
-- [ ] Freeze final evaluation settings
+- [x] Verify frozen experimental partitions
+- [x] Verify dataset and model checksums
+- [x] Define experimental configuration matrix
+- [x] Screen preprocessing presets using pilot data
+- [x] Compare PSM 6 and PSM 7
+- [x] Evaluate preprocessing accuracy
+- [x] Investigate image upscaling as an additional condition
+- [x] Evaluate Persian text normalization
+- [x] Conduct controlled ablation experiments
+- [x] Evaluate candidate configurations on development data
+- [x] Analyze computational performance
+- [x] Perform paired statistical comparisons
+- [x] Estimate uncertainty and confidence intervals
+- [x] Analyze background-dependent recognition performance
+- [x] Analyze font and font-size performance in the pilot baseline
+- [ ] Extend subgroup analysis of final configuration to font and font size (optional follow-up; no test-based tuning)
+- [x] Select final experimental configurations
+- [x] Freeze final evaluation settings
 
 ### Held-Out Test Evaluation
 
-- [ ] Verify final test manifest checksum
-- [ ] Evaluate frozen configurations on held-out test data
-- [ ] Report raw recognition metrics
-- [ ] Report normalized recognition metrics
-- [ ] Compare final results against the baseline
-- [ ] Perform final recognition error analysis
-- [ ] Generate final evaluation tables
-- [ ] Generate scientific visualizations
-- [ ] Evaluate research hypotheses
-- [ ] Document research findings
-- [ ] Document experimental limitations
+- [x] Verify final test manifest checksum
+- [x] Evaluate frozen configurations on held-out test data
+- [x] Report raw recognition metrics
+- [x] Report normalized recognition metrics
+- [x] Compare final results against the baseline
+- [x] Perform final recognition error analysis
+- [x] Generate final evaluation tables
+- [x] Generate scientific visualizations
+- [x] Evaluate research hypotheses
+- [x] Document research findings
+- [x] Document experimental limitations
 
 ### Research Publication Readiness
 
-- [ ] Prepare reproducibility guide
-- [ ] Record complete experimental configurations
-- [ ] Update README with verified results
-- [ ] Update CHANGELOG
+- [x] Document research reproduction commands
+- [ ] Validate a clean-install reproduction (Phase 09)
+- [x] Record complete experimental configurations
+- [x] Update README with verified results
+- [x] Update CHANGELOG
 - [ ] Update technical and research documentation
 - [ ] Update academic portfolio evidence
-- [ ] Complete automated validation
-- [ ] Commit and push Phase 07 changes
+- [x] Complete automated validation
+- [x] Commit and push Phase 07 experimental code (`19d885e`)
+- [ ] Commit and push Phase 07 documentation synchronization
+- [x] Archive 60 experimental files in private Drive (author-confirmed)
+- [ ] Confirm final versions and commit references in private reports and registers
 - [ ] Publish development milestone v0.7.0
+
+Research computation is complete. Release publication, private-document
+verification and additional quality checks are tracked separately. H4 was
+not evaluated; the alternative OCR engine remains optional.
 
 ## Phase 08 — Application Development
 

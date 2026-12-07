@@ -6,7 +6,7 @@
 ![Computer Vision](https://img.shields.io/badge/Computer%20Vision-OpenCV-green)
 ![NLP](https://img.shields.io/badge/NLP-Persian-orange)
 ![OCR](https://img.shields.io/badge/OCR-Tesseract-red)
-![Local Tests](https://img.shields.io/badge/Local%20Tests-187%20Passed-brightgreen)
+![Local Tests](https://img.shields.io/badge/Local%20Tests-370%20Passed-brightgreen)
 ![License](https://img.shields.io/badge/License-MIT-blue)
 ![Status](https://img.shields.io/badge/Status-In%20Development-yellow)
 
@@ -20,13 +20,13 @@ The project combines computer vision, OCR, natural language
 processing, quantitative evaluation, and reproducible
 experimental methodology.
 
-The current implementation includes a validated dataset
-processing pipeline, 17 configurable image preprocessing
-presets, a modular Tesseract OCR interface, and quantitative
-recognition evaluation.
+The current implementation includes validated dataset processing, 17
+conventional image preprocessing presets, bicubic upscaling, a modular
+Tesseract OCR interface, 14 Persian text normalization presets, and
+reproducible statistical evaluation.
 
-The project is under active development. Final held-out
-test results are not yet available.
+The held-out experiment and statistical analysis are complete. The
+application and final academic deliverables remain under development.
 
 ## Current Research Milestones
 
@@ -38,10 +38,73 @@ test results are not yet available.
 | Pilot preprocessing observations   |           1,700 |
 | Full pilot OCR observations        |             300 |
 | Preliminary PSM observations       |              18 |
-| Passing automated tests            |             187 |
+| Passing automated tests            |             370 |
+| Normalization presets | 14 |
+| Development OCR observations | 20,000 |
+| Combined development records | 100,000 |
+| Held-out test images | 3,000 |
+| Held-out paired observations | 12,000 |
 
 The preprocessing and OCR observations represent experimental
 conditions rather than independent dataset images.
+
+## Final Held-out Results
+
+The selected pipeline uses bicubic 2× upscaling, pretrained Tesseract
+(`fas`, OEM 1, PSM 7), and `N11_conservative_digits`. Configuration
+selection used pilot and development data before the test protocol was frozen.
+
+| Condition | Corpus CER | Corpus WER |
+| --- | ---: | ---: |
+| A — Original image, raw text | 27.0634% | 52.7011% |
+| B — Upscaling only | 20.3263% | 35.6437% |
+| C — Normalization only | 26.9455% | 52.4344% |
+| D — Combined | 20.1922% | 35.2037% |
+
+**Relative reductions: 25.39% CER and 33.20% WER on 3,000 held-out images.**
+
+Primary results use prediction-only evaluation with the original reference
+under the established trailing-newline convention. The combined system's
+secondary symmetric CER and WER are 19.7036% and 33.2637%, respectively;
+these are distinct evaluation-policy results, not replacements for the primary metrics.
+
+### Statistical evidence
+
+Paired image-level bootstrap resampling stratified by background (10,000
+iterations) and two-sided paired sign-flip permutation testing (10,000
+iterations) were applied under the frozen protocol.
+
+| Primary CER comparison | Change (percentage points) | 95% bootstrap CI | Holm-adjusted p |
+| --- | ---: | --- | ---: |
+| Image only vs baseline | −6.7370 | [−7.4227, −6.0605] | ≈ 0.000300 |
+| Text only vs baseline | −0.1179 | [−0.1333, −0.1033] | ≈ 0.000300 |
+| Combined vs baseline | −6.8711 | [−7.5578, −6.1928] | ≈ 0.000300 |
+
+All three primary comparisons rejected their null hypotheses after Holm
+correction. The confidence intervals are individual percentile intervals,
+not simultaneous intervals. Monte Carlo p-values are not zero.
+
+### Trade-offs and scope
+
+- Exact matches increased from 103 to 297; empty predictions increased from 315 to 368.
+- Mean estimated component-sum latency increased from 44.0160 ms to 61.3590 ms (approximately 39.4%); this is not end-to-end application latency.
+- Conventional preprocessing did not improve overall pilot CER; bicubic 2× was selected through development screening.
+- Background-dependent effects were exploratory; the texture-specific image effect and primary CER interaction were inconclusive.
+- H1 and H2 are supported; H3 has exploratory support; H4 was not evaluated; H5 has partial descriptive support.
+- Results are limited to this printed Persian text-line dataset and pretrained OCR model. No new OCR model was trained, and external generalization is unverified.
+- Potential dependencies between images and sign-flip exchangeability assumptions limit statistical interpretation.
+
+### Research traceability
+
+| Milestone | Commit |
+| --- | --- |
+| Normalization | `647b0a7` |
+| Pilot preprocessing and upscaling | `44db8b2` |
+| Development screening | `c8ad925` |
+| Combined evaluation and ablation | `00d5d56` |
+| Frozen protocol | `dcb6655` |
+| Held-out runner | `9335706` |
+| Statistical analysis | `19d885e` |
 
 ## Research Question
 
@@ -100,11 +163,9 @@ retained as an optional research extension.
             |                          |
             v                          v
     Raw Text Evaluation       Persian Text Normalization
-                                      (Planned)
                                        |
                                        v
                               Normalized Text Evaluation
-                                       (Planned)
 
 ## Dataset
 
@@ -230,6 +291,21 @@ All reported pipeline integrity checks passed.
 Image statistics alone are not considered evidence
 of improved OCR recognition accuracy.
 
+### Bicubic upscaling
+
+`src/resizing.py` supports scale factors 1, 2 and 3 using OpenCV bicubic
+interpolation for upscaling. This operation is separate from the 17 conventional presets.
+The selected 2× configuration outperformed 3× on development CER with PSM 7.
+
+## Persian Text Normalization
+
+Implemented in `src/normalization.py` and `src/normalization_presets.py`.
+Fourteen presets support NFC, Arabic–Persian character mapping, digit conversion,
+and configurable handling of diacritics, whitespace, ZWNJ, tatweel and directional marks.
+The selected N11 policy applies NFC, character mapping and Persian digit conversion
+while preserving ZWNJ and the other optional text features. It does not perform
+semantic correction. Raw, prediction-only and symmetric scores are kept separate.
+
 ## Persian OCR Engine
 
 The OCR subsystem integrates Tesseract through a modular
@@ -327,8 +403,8 @@ may be confounded.
 No causal relationship or statistical significance is
 established by the preliminary subgroup comparisons.
 
-The final recognition configuration will be selected
-using the development subset.
+The final recognition configuration was subsequently selected using the
+development subset; see Final Held-out Results.
 
 ## Evaluation Metrics
 
@@ -342,14 +418,12 @@ using the development subset.
 | Empty prediction rate | Proportion of whitespace-only or empty outputs    |
 | Latency               | Measured preprocessing or OCR execution time      |
 
-Corpus CER is the proposed primary configuration
-selection metric.
+Corpus CER is the primary configuration selection and held-out evaluation metric.
 
 Corpus WER, recognition latency, exact matches,
 and empty predictions are complementary metrics.
 
-Raw and normalized recognition results will be
-reported separately.
+Raw and normalized recognition results are reported separately.
 
 ## Technology Stack
 
@@ -502,12 +576,47 @@ constitutes a different experimental configuration.
 The exact upstream revision of the installed Persian
 trained-data file has not yet been independently verified.
 
+### Normalization, comparative evaluation and statistical analysis
+
+Run in the following dependency order, using the original dataset, matching
+model and frozen manifests. Preserve existing experimental artifacts before
+rerunning scripts; use a separate results directory for reproduction and do
+not overwrite the original held-out archive.
+
+```bash
+python -m scripts.analyze_unicode
+python -m scripts.evaluate_normalization
+python -m scripts.evaluate_preprocessing_ocr
+python -m scripts.evaluate_upscaling
+python -m scripts.evaluate_development
+python -m scripts.evaluate_combined
+python -m scripts.evaluate_ablation
+python -m scripts.evaluate_final_test --validate-only
+python -m scripts.evaluate_final_test
+python -m scripts.analyze_final_statistics
+```
+
+The frozen protocol is `configs/final_experiment.json` (commit `dcb6655`).
+
+| Integrity artifact | SHA-256 |
+| --- | --- |
+| Frozen protocol | `6cda9630729276f783c346038b6881c04c35cb04bdfe6163cc198a6be79854a6` |
+| Test manifest | `782c702901cd8198cc4b60edf3e847a30dd9bd600cd7e68d15c0dd9157ed4201` |
+| Persian traineddata | `db1c0a91208aff00d3cf1ed2c1d23f76419afd5f024688b4f71adc3f2ce4a505` |
+
+The validation-only command checks protocol and engine configuration; full
+execution checks the manifests and coverage. Checkpoint creation was exercised;
+interrupted-run recovery has not been independently demonstrated. Reproduction
+on a clean machine is still pending. The protocol is frozen and must not be
+retuned using the reported test results.
+
 ## Repository Structure
 
     persian-vision-ocr/
     |
     |-- configs/
-    |   `-- config.example.json
+    |   |-- config.example.json
+    |   `-- final_experiment.json
     |
     |-- scripts/
     |   `-- Research and validation scripts
@@ -522,7 +631,10 @@ trained-data file has not yet been independently verified.
     |   |-- pipeline.py
     |   |-- presets.py
     |   |-- ocr.py
-    |   `-- metrics.py
+    |   |-- metrics.py
+    |   |-- normalization.py
+    |   |-- normalization_presets.py
+    |   `-- resizing.py
     |
     |-- tests/
     |   |-- test_metadata.py
@@ -530,7 +642,9 @@ trained-data file has not yet been independently verified.
     |   |-- test_preprocessing.py
     |   |-- test_pipeline.py
     |   |-- test_metrics.py
-    |   `-- test_ocr.py
+    |   |-- test_ocr.py
+    |   |-- test_normalization.py
+    |   `-- test_resizing.py
     |
     |-- .gitignore
     |-- check_environment.py
@@ -552,7 +666,7 @@ configuration templates, and project documentation.
 ## Software Testing
 
 The latest verified automated test suite contains
-187 passing tests.
+370 passing tests.
 
 ### Test Coverage Areas
 
@@ -569,6 +683,8 @@ The latest verified automated test suite contains
 - Model directory portability
 - Runtime environment restoration
 - Exception-safe error handling
+- Persian Unicode normalization and presets
+- Bicubic image resizing
 
 ### Run Tests
 
@@ -578,11 +694,11 @@ The latest verified automated test suite contains
 
 | Metric               |       Result |
 | -------------------- | -----------: |
-| Total tests          |          187 |
-| Passed tests         |          187 |
+| Total tests          |          370 |
+| Passed tests         |          370 |
 | Failed tests         |            0 |
 | Pass rate            |         100% |
-| Local execution time | 1.03 seconds |
+| Local execution time | 1.23 seconds |
 
 Passing automated tests do not imply complete code
 coverage or perfect recognition accuracy.
@@ -628,7 +744,7 @@ and held-out test evaluation.
 
 | Research stage                          | Status      |
 | --------------------------------------- | ----------- |
-| Research planning                       | In progress |
+| Research planning | Completed |
 | Development environment                 | Completed   |
 | Version control infrastructure          | Completed   |
 | Dataset preparation and EDA             | Completed   |
@@ -636,10 +752,11 @@ and held-out test evaluation.
 | Tesseract OCR integration               | Completed   |
 | Pilot OCR baseline                      | Completed   |
 | Preliminary recognition error analysis  | Completed   |
-| Persian text normalization              | Planned     |
-| Comparative preprocessing evaluation    | Planned     |
-| Development-set configuration selection | Planned     |
-| Final held-out test evaluation          | Planned     |
+| Persian text normalization | Completed |
+| Comparative preprocessing evaluation | Completed |
+| Development-set configuration selection | Completed |
+| Final held-out test evaluation | Completed |
+| Final statistical analysis | Completed |
 | Interactive application                 | Planned     |
 | Additional software quality validation  | Planned     |
 | Final research documentation            | Planned     |
@@ -690,6 +807,9 @@ Current documentation areas include:
 - Preliminary PSM evaluation
 - Pilot OCR baseline evaluation
 - Recognition error analysis
+- Persian normalization, pilot upscaling and development screening
+- Combined evaluation and factorial ablation
+- Frozen held-out evaluation and final statistical analysis
 
 English technical and research documentation,
 Persian academic reporting, and presentation

@@ -8,6 +8,20 @@ for development milestones and academic releases.
 
 ## [Unreleased]
 
+### Development Evaluation
+
+- Completed 20,000 OCR observations on 1,000
+  development images.
+- Evaluated ten image configurations across
+  two OCR segmentation modes.
+- Implemented fingerprint-based experiment
+  checkpointing and resume support.
+- Reduced PSM 7 corpus CER from 25.8441%
+  to 18.7681% using 2x bicubic upscaling.
+- Reduced corpus WER from 51.8837% to 33.3333%.
+- Recorded 27.38% relative CER reduction.
+- Preserved the held-out test subset.
+
 ### Image Upscaling
 
 - Implemented bicubic image upscaling with 2x and 3x scale factors.
@@ -20,7 +34,6 @@ for development milestones and academic releases.
 - Identified background-dependent upscaling performance.
 - Recorded accuracy-latency trade-offs and increased
   empty-prediction counts.
-  
 - Completed 4,200 pilot normalization observations
   across 14 presets and three OCR segmentation modes.
 - Implemented symmetric and prediction-only evaluation.

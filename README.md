@@ -300,3 +300,66 @@ source code, not to third-party datasets.
 
 No explicit dataset redistribution license
 was identified during the repository review.
+
+## Image Preprocessing
+
+The project implements a modular and configurable
+image preprocessing subsystem for Persian OCR.
+
+### Supported Methods
+
+- Grayscale conversion
+- Image histogram and statistical analysis
+- Gaussian filtering
+- Median filtering
+- Bilateral filtering
+- Global Histogram Equalization
+- CLAHE
+- Fixed thresholding
+- Otsu thresholding
+- Adaptive mean thresholding
+- Adaptive Gaussian thresholding
+- Morphological erosion, dilation, opening and closing
+
+### Preprocessing Pipeline
+
+The preprocessing subsystem provides 17 experimental
+presets, including raw and grayscale baselines,
+independent algorithms and combined configurations.
+
+Pipeline modules:
+
+- `src/preprocessing.py`
+- `src/pipeline.py`
+- `src/presets.py`
+
+### Pilot Evaluation
+
+The pipeline was evaluated using 100 pilot images
+and 17 preprocessing configurations.
+
+A total of 1,700 image-pipeline observations
+were generated.
+
+All reported pipeline integrity checks passed.
+
+### Reproduce Preprocessing Experiments
+
+    python -m scripts.analyze_images
+    python -m scripts.compare_filters
+    python -m scripts.compare_contrast
+    python -m scripts.compare_thresholds
+    python -m scripts.compare_morphology
+    python -m scripts.evaluate_pipeline
+
+### Scientific Considerations
+
+Preprocessing effectiveness will be evaluated
+using character error rate (CER), word error
+rate (WER), and computational performance.
+
+Image statistics alone are not considered
+evidence of improved OCR accuracy.
+
+The held-out test subset is reserved
+for final evaluation.

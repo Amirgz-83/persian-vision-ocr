@@ -70,12 +70,35 @@
 
 ## Phase 04 — Image Preprocessing
 
-- [ ] Implement grayscale conversion
-- [ ] Implement noise reduction
-- [ ] Implement contrast enhancement
-- [ ] Implement thresholding
-- [ ] Implement image resizing
-- [ ] Visualize preprocessing results
+- [x] Implement image loading
+- [x] Implement image validation
+- [x] Implement grayscale conversion
+- [x] Implement histogram analysis
+- [x] Implement statistical image analysis
+- [x] Analyze color-channel characteristics
+- [x] Implement Gaussian filtering
+- [x] Implement median filtering
+- [x] Implement bilateral filtering
+- [x] Conduct comparative filtering experiments
+- [x] Implement Histogram Equalization
+- [x] Implement CLAHE
+- [x] Conduct contrast enhancement experiments
+- [x] Implement fixed thresholding
+- [x] Implement Otsu thresholding
+- [x] Implement adaptive thresholding
+- [x] Conduct binarization experiments
+- [x] Implement morphological operations
+- [x] Conduct morphology experiments
+- [x] Implement configurable preprocessing pipeline
+- [x] Define 17 experimental presets
+- [x] Complete pipeline integration testing
+- [x] Evaluate 100 pilot images
+- [x] Generate 1,700 experimental observations
+- [x] Validate pipeline integrity
+- [x] Verify JSON configuration round-trip
+- [x] Record dataset split checksums
+- [x] Complete research documentation
+- [x] Commit and push Phase 04 changes
 
 ## Phase 05 — OCR Implementation
 

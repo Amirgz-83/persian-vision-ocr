@@ -1,0 +1,6 @@
+condition,preprocessing,psm,oem,language,normalization,raw_cer_percent,raw_wer_percent,normalized_cer_percent,normalized_wer_percent,service_ms,empty_prediction
+Research,U01_cubic_2x,7,1,fas,N11_conservative_digits,100,100,100,100,63.03,True
+D01,P00_raw,7,1,fas,N11_conservative_digits,0,0,0,0,70.48,False
+D02,P00_raw,6,1,fas,N11_conservative_digits,0,0,0,0,61.39,False
+D03,U01_cubic_2x,6,1,fas,N11_conservative_digits,100,100,100,100,69.64,True
+D04,P00_raw,13,1,fas,N11_conservative_digits,5.6604,20,3.7736,10,55.58,False

@@ -1,5 +1,6 @@
 altair==6.4.0
 anyio==4.16.0
+arabic-reshaper==3.1.0
 asttokens==3.0.2
 attrs==26.1.0
 certifi==2026.11.20
@@ -50,6 +51,7 @@ Pygments==2.21.0
 pyparsing==3.3.3
 pytesseract==0.3.13
 pytest==9.2.0
+python-bidi==0.6.12
 python-dateutil==4.0.0
 python-multipart==0.0.34
 pyzmq==27.3.0

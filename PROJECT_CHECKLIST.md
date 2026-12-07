@@ -39,15 +39,34 @@
 - [x] Verify the public repository
 - [x] Add relevant repository topics
 
-## Phase 03 — Dataset Preparation
+## Phase 03 — Dataset Preparation & EDA
 
-- [ ] Investigate Persian OCR datasets
-- [ ] Review dataset licenses
-- [ ] Select and acquire the dataset
-- [ ] Perform exploratory data analysis
-- [ ] Validate annotations
-- [ ] Create development and test splits
-- [ ] Document dataset limitations
+- [x] Research Persian OCR datasets
+- [x] Select IDPL-PFOD dataset
+- [x] Obtain original research paper
+- [x] Configure external data storage
+- [x] Download and extract dataset
+- [x] Inspect dataset structure
+- [x] Inspect annotation CSV
+- [x] Implement reusable dataset loader
+- [x] Validate image-to-annotation matching
+- [x] Validate image readability and dimensions
+- [x] Analyze repeated ground-truth texts
+- [x] Perform exploratory data analysis
+- [x] Generate eight scientific figures
+- [x] Export statistical reports
+- [x] Identify metadata inconsistencies
+- [x] Implement metadata cleaning
+- [x] Preserve original annotations
+- [x] Implement group-based stratified splitting
+- [x] Prevent text-group overlap
+- [x] Verify split reproducibility
+- [x] Generate experimental split manifests
+- [x] Implement 15 automated unit tests
+- [x] Perform preliminary ground-truth review
+- [x] Review dataset licensing status
+- [x] Complete research documentation
+- [x] Commit and push Phase 03 changes
 
 ## Phase 04 — Image Preprocessing
 

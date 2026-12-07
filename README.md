@@ -197,7 +197,6 @@ separately in Google Drive.
 Public documentation links will be provided when
 the corresponding materials are ready.
 
-
 ## License
 
 This project's original source code is licensed under
@@ -209,3 +208,95 @@ Third-party datasets, pretrained models, and external
 libraries remain subject to their respective licenses.
 
 Copyright (c) 2026 Amirhossein Goudarzi.
+
+## Dataset
+
+This project uses the IDPL-PFOD dataset for
+printed Persian optical character recognition.
+
+- Total images: 30,138
+- Image dimensions: 700 x 50 pixels
+- Image format: TIFF
+- Font families: 11
+- Font-style combinations: 20
+
+### Dataset Validation
+
+- Matched image identifiers: 30,138
+- Missing images: 0
+- Unreadable images: 0
+- Unexpected image dimensions: 0
+- Unique reference texts: 30,081
+- Repeated text groups: 57
+
+### Experimental Splits
+
+| Subset        | Samples |
+| ------------- | ------: |
+| Pilot         |     100 |
+| Development   |   1,000 |
+| Held-out Test |   3,000 |
+| Reserve       |  26,038 |
+
+Dataset splitting uses background-based
+stratification, text-group constraints,
+and a fixed random seed of 42.
+
+## Data Preparation
+
+Configure the local data directory by copying
+`configs/config.example.json` to
+`configs/local_config.json`.
+
+Set the paths according to your local environment.
+
+Download the dataset from its official repository
+and extract it under the configured data directory:
+
+    data/raw/IDPL-PFOD/
+
+Run the following commands from the project root:
+
+    python -m scripts.inspect_dataset
+    python -m scripts.inspect_annotations
+    python -m scripts.validate_dataset
+    python -m scripts.analyze_dataset
+    python -m scripts.clean_dataset
+    python -m scripts.create_splits
+
+## Automated Testing
+
+    python -m pytest tests -v
+
+Current test status: 15 tests passed.
+
+## Research Progress
+
+- Environment setup: Completed
+- Version control setup: Completed
+- Dataset acquisition: Completed
+- Dataset integrity validation: Completed
+- Exploratory data analysis: Completed
+- Metadata cleaning: Completed
+- Dataset splitting: Completed
+- Preliminary ground-truth inspection: Completed
+- Image preprocessing: Upcoming
+
+## Dataset Attribution and Licensing
+
+IDPL-PFOD was introduced by Hosseini et al. (2021).
+
+Dataset repository:
+https://github.com/FtmsdtHosseini/IDPL-PFOD
+
+Research paper:
+https://aclanthology.org/2021.nsurl-1.4/
+
+The original dataset is not redistributed
+through this repository.
+
+The MIT license applies to the original project
+source code, not to third-party datasets.
+
+No explicit dataset redistribution license
+was identified during the repository review.

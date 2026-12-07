@@ -60,3 +60,5 @@ tmp/
 reports/
 presentation/
 
+# Machine-specific configuration
+configs/local_config.json

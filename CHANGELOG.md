@@ -8,6 +8,25 @@ for development milestones and academic releases.
 
 ## [Unreleased]
 
+- Completed 4,200 pilot normalization observations
+  across 14 presets and three OCR segmentation modes.
+- Implemented symmetric and prediction-only evaluation.
+- Verified raw baseline metric reproduction.
+- Verified normalization idempotence on pilot data.
+- Preserved original OCR outputs and reference annotations.
+
+### Preliminary Research Findings
+
+- Reduced PSM 6 symmetric corpus CER from 27.4054%
+  to 26.7780% using the extended normalization preset.
+- Reduced PSM 7 symmetric corpus WER from 57.4667%
+  to 56.0667%.
+- Identified Arabic-Persian character mapping as the
+  most effective individual normalization operation
+  for PSM 6 on the pilot subset.
+- Identified evaluation-policy-dependent effects of
+  ZWNJ removal.
+
 ### Planned
 
 - Persian-specific Unicode normalization.
@@ -43,6 +62,13 @@ preprocessing, and Persian OCR infrastructure.
 - OCR runtime environment management.
 - Model directory portability validation.
 - Automated OCR and metric tests.
+- Configurable Persian text normalization module.
+- Unicode NFC and Arabic-Persian character mapping.
+- Optional digit, diacritic, whitespace, directional
+  mark, Tatweel, and ZWNJ handling.
+- Fourteen experimental normalization presets.
+- 163 normalization and preset unit tests.
+- 350 passing tests across the project.
 
 ### Research Results
 

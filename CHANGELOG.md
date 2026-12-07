@@ -8,6 +8,18 @@ for development milestones and academic releases.
 
 ## [Unreleased]
 
+### Application Performance Benchmark
+
+- Benchmarked the application service on 100 pilot images.
+- Completed 1,000 timed executions and 200 warm-up executions.
+- Verified prediction consistency across all timed executions.
+- Measured mean research-mode service latency of 61.8715 ms.
+- Measured mean research-mode file-to-result latency of 62.8340 ms.
+- Measured mean normalization latency of 0.0248 ms.
+- Identified OCR recognition as the dominant latency component.
+- Documented application-level computational trade-offs.
+- Preserved the frozen research protocol and historical results.
+
 ### Application Service
 
 - Installed and validated Streamlit 1.68.0.

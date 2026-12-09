@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the version actually used. Cite the original IDPL-PFOD publication separately for the dataset."
+title: "Persian Vision OCR: A Comparative Study of Image Preprocessing and Persian-Specific Text Normalization for Optical Character Recognition"
+type: software
+authors:
+  - family-names: Goudarzi
+    given-names: Amirhossein
+version: "1.0.0"
+repository-code: "https://github.com/Amirgz-83/persian-vision-ocr"
+license: MIT
+keywords:
+  - Persian OCR
+  - computer vision
+  - image preprocessing
+  - text normalization
+  - reproducible research

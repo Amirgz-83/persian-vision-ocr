@@ -2,7 +2,7 @@
 
 **Author:** Amirhossein Goudarzi
 **Project Type:** Academic Research and Portfolio
-**Project Status:** In Development — Experimental research and application implementation complete; v0.8.0 publication pending; Phase 09 next
+**Project Status:** Release preparation — experimental research, application and software quality validation complete; final academic deliverables and v1.0.0 publication pending
 
 ## Phase 00 — Research Planning
 
@@ -236,7 +236,7 @@
 ### Research Publication Readiness
 
 - [x] Document research reproduction commands
-- [ ] Validate a clean-install reproduction (Phase 09)
+- [x] Validate a clean-install reproduction (Phase 09)
 - [x] Record complete experimental configurations
 - [x] Update README with verified results
 - [x] Update CHANGELOG
@@ -277,7 +277,8 @@ not evaluated; the alternative OCR engine remains optional.
 - [x] Record original demo diagnostics, including unsuccessful runs
 - [x] Prepare demonstration screenshots
 - [x] Prepare an academic demonstration
-- [x] Update README and CHANGELOG- [x] Update application documentation (author-confirmed private architecture and benchmark reports)
+- [x] Update README and CHANGELOG
+- [x] Update application documentation (author-confirmed private architecture and benchmark reports)
 - [x] Update academic portfolio evidence
 - [x] Commit and push implementation, benchmark and demo (`ada2b64`)
 - [x] Commit and push Phase 08 changes
@@ -302,22 +303,30 @@ not evaluated; the alternative OCR engine remains optional.
 - [ ] Review complete source-code architecture
 - [ ] Review type hints and docstrings
 - [x] Refactor duplicated implementation
-- [ ] Expand integration testing
-- [x] Expand regression testing- [x] Measure automated test coverage
-- [ ] Review dependency compatibility
-- [x] Configure GitHub Actions- -[x] Verify continuous integration workflows
-- [ ] Add verified CI status badge
+- [x] Expand integration testing
+- [x] Expand regression testing
+- [x] Measure automated test coverage
+- [x] Review dependency compatibility
+- [x] Configure GitHub Actions
+- [x] Verify continuous integration workflows
+- [x] Add verified CI status badge
 - [x] Review dependency security
-- [ ] Verify executable paths containing spaces
-- [ ] Verify clean-install reproducibility
-- [ ] Investigate cross-platform compatibility
-- [ ] Create CONTRIBUTING.md
-- [ ] Create CITATION.cff
-- [ ] Finalize reproducibility documentation
-- [ ] Update README and CHANGELOG
+- [x] Verify executable paths containing spaces
+- [x] Verify clean-install reproducibility
+- [x] Investigate cross-platform compatibility
+- [x] Create CONTRIBUTING.md
+- [x] Create CITATION.cff
+- [x] Finalize reproducibility documentation
+- [x] Update README and CHANGELOG
 - [ ] Update academic portfolio evidence
 - [ ] Commit and push Phase 09 changes
-- [ ] Publish development milestone v0.9.0
+- Intermediate v0.9.0 release intentionally omitted; next publication is v1.0.0.
+
+Phase 09 validation: 485 tests, 97.15% development core coverage and 96.88%
+clean Windows core coverage; Linux CI passed. Real Linux OCR and macOS remain
+unverified. Architecture/type-hint review is limited to targeted audit and does
+not claim exhaustive validation. Remaining publication and private-document
+checks are retained below; see REPRODUCIBILITY.md.
 
 ## Phase 10 — Research & Technical Documentation
 
@@ -356,7 +365,8 @@ not evaluated; the alternative OCR engine remains optional.
 - [ ] Prepare public demonstration screenshots
 - [ ] Prepare a project demonstration video
 - [ ] Publish verified experimental results
-- [ ] Add approved public research documentation links
+- [x] Add owner-provided [research documentation folder link](https://drive.google.com/drive/folders/1HO2EiPoUv0v2xOoynXANviu9GTj3ZK4J?usp=drive_link) to repository documentation
+- [ ] Verify public access and reciprocal GitHub links in final Drive documents
 - [ ] Prepare an English project abstract
 - [ ] Prepare a one-page academic project summary
 - [ ] Prepare an English CV project description

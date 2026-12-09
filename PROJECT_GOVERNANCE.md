@@ -144,7 +144,9 @@ capabilities, experimental findings, limitations,
 and reproducibility requirements.
 
 Version 1.0.0 is reserved for the first complete
-academic project release.
+academic project release. The intermediate v0.9.0 release is intentionally
+omitted; quality-assurance changes are incorporated into the v1.0.0 release
+preparation. The v0.7.0 and v0.8.0 historical milestones remain immutable.
 
 Release dates must reflect actual publication dates.
 
@@ -164,6 +166,15 @@ must be corrected before publication.
 
 Historical measurements must not be replaced with
 new measurements without documenting the change.
+
+### Cross-platform documentation links
+
+- Source and version history: [GitHub](https://github.com/Amirgz-83/persian-vision-ocr)
+- Research documentation and evidence: [Google Drive — Persian Vision OCR](https://drive.google.com/drive/folders/1HO2EiPoUv0v2xOoynXANviu9GTj3ZK4J?usp=drive_link)
+
+Final reports and portfolio materials must link back to GitHub and cite the
+relevant version. Verify shared-folder permissions before release; keep private
+reports, raw data and backup materials restricted.
 
 ## 10. Pre-Publication Review
 

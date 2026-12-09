@@ -6,7 +6,24 @@ documented in this file.
 The project uses a semantic versioning strategy
 for development milestones and academic releases.
 
-## [Unreleased]
+## [Unreleased] — target v1.0.0
+
+### Release preparation and independent validation
+
+- Verified first Linux GitHub Actions run at commit `21ba38d` (78 seconds).
+- Corrected stale test badges, project status and malformed roadmap entries.
+- Verified Windows executable and tessdata paths containing spaces; matched
+  prediction and Persian model SHA-256 on the pilot sample.
+- Reproduced all 485 tests in a fresh Windows virtual environment, with 96.88%
+  core statement coverage and no broken requirements.
+- Reproduced the pilot OCR results, Streamlit dashboard, successful raw-image
+  demo and known empty prediction; validated TXT and JSON exports.
+- Documented installation recovery from SSL transfer failure and local-path
+  misconfiguration; no research dependency versions or frozen results changed.
+- Added contribution, software citation and reproducibility documentation.
+- Linked the owner-provided [research documentation workspace](https://drive.google.com/drive/folders/1HO2EiPoUv0v2xOoynXANviu9GTj3ZK4J?usp=drive_link); public access and reciprocal links remain to be verified.
+- Prepared application version 1.0.0; skipped the intermediate v0.9.0 release.
+- Final academic deliverables and publication remain separate release gates.
 
 ### Statistical Validation and Security Audit
 
@@ -39,8 +56,6 @@ for development milestones and academic releases.
 - Achieved 97.15% core statement coverage after refactoring.
 - Achieved 100% statement coverage in nine executable core modules.
 - Preserved the active preprocessing algorithms and historical research results.
-- Additional quality assurance, clean-install reproduction and CI.
-- Final academic deliverables and public release review.
 
 ## [0.8.0] - Application Development Milestone
 

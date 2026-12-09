@@ -42,7 +42,7 @@ def main():
     div[data-testid="stMetric"] {border:1px solid #334155;border-radius:12px;padding:12px;}
     </style>""", unsafe_allow_html=True)
     st.title("Persian Vision OCR")
-    st.caption("Applied AI research • Computer vision • Persian text recognition • v0.8.0")
+    st.caption("Applied AI research • Computer vision • Persian text recognition • v1.0.0")
     st.info("Designed for printed Persian text lines. Full-page and handwritten recognition are not validated.")
     with st.sidebar:
         st.header("Recognition settings")
@@ -67,7 +67,7 @@ def main():
         st.divider()
         st.caption("Local processing · No external OCR API")
         st.caption("Author: Amirhossein Goudarzi")
-        st.markdown("[GitHub repository](https://github.com/Amirgz-83/persian-vision-ocr) · [Research release](https://github.com/Amirgz-83/persian-vision-ocr/releases/tag/v0.7.0)")
+        st.markdown("[GitHub repository](https://github.com/Amirgz-83/persian-vision-ocr) · [Research release](https://github.com/Amirgz-83/persian-vision-ocr/releases/tag/v0.7.0) · [Research documentation](https://drive.google.com/drive/folders/1HO2EiPoUv0v2xOoynXANviu9GTj3ZK4J?usp=drive_link)")
     work, research, about = st.tabs(["Recognition workspace", "Research dashboard", "About"])
     with work:
         uploaded = st.file_uploader("Upload a Persian text image", type=["png", "jpg", "jpeg", "tif", "tiff", "bmp"],

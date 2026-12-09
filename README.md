@@ -7,9 +7,9 @@
 ![Computer Vision](https://img.shields.io/badge/Computer%20Vision-OpenCV-green)
 ![NLP](https://img.shields.io/badge/NLP-Persian-orange)
 ![OCR](https://img.shields.io/badge/OCR-Tesseract-red)
-![Local Tests](https://img.shields.io/badge/Local%20Tests-425%20Passed-brightgreen)
+![Local Tests](https://img.shields.io/badge/Local%20Tests-485%20Passed-brightgreen)
 ![License](https://img.shields.io/badge/License-MIT-blue)
-![Status](https://img.shields.io/badge/Status-In%20Development-yellow)
+![Version](https://img.shields.io/badge/Version-1.0.0-blue)
 ![Core Coverage](https://img.shields.io/badge/Core%20Coverage-97.15%25-brightgreen)
 
 ## Overview
@@ -29,9 +29,13 @@ reproducible statistical evaluation.
 
 The held-out experiment and statistical analysis are complete. The
 interactive application and its performance benchmark are implemented and validated locally.
-Additional software quality assurance and final academic deliverables remain pending.
+Software quality assurance includes automated regression and statistical tests,
+Linux continuous integration, a dependency vulnerability audit, and independent
+Windows installation and application validation. This source is prepared for
+the first complete academic release, v1.0.0; publication and academic deliverables
+are tracked separately in the project checklist.
 
-## Interactive Application (v0.8.0 milestone)
+## Interactive Application (introduced in v0.8.0)
 
 The local Streamlit interface provides Research and Advanced modes, image upload
 and validation, original/processed previews, right-to-left Persian output, optional
@@ -126,7 +130,7 @@ The benchmark predates the two demo-generation dependencies added subsequently.
 | Pilot preprocessing observations       |           1,700 |
 | Full pilot OCR observations            |             300 |
 | Preliminary PSM observations           |              18 |
-| Passing automated tests                |             425 |
+| Passing automated tests                |             485 |
 | Normalization presets                  |              14 |
 | Development OCR observations           |          20,000 |
 | Combined development records           |         100,000 |
@@ -551,8 +555,9 @@ Raw and normalized recognition results are reported separately.
 
 Python dependencies are recorded in `requirements.txt`.
 
-Cross-platform compatibility has not yet been
-independently verified.
+Automated CI passed on Ubuntu 24.04 with Python 3.12.2. Real OCR,
+GUI acceptance, and clean-environment reproduction were verified on Windows.
+Real OCR on Linux and macOS compatibility remain unverified.
 
 ## Installation
 
@@ -573,9 +578,9 @@ independently verified.
 
     source .venv/bin/activate
 
-The Linux and macOS instructions are provided as
-standard environment setup guidance and have not
-been validated for this project.
+Linux dependency installation and automated tests were verified in GitHub
+Actions. macOS setup and real Linux OCR have not been validated. On Linux,
+OpenCV may require system libraries (see the CI workflow).
 
 ### Install Python dependencies
 
@@ -584,6 +589,7 @@ been validated for this project.
 ### Verify the Python environment
 
     python check_environment.py
+    python -m pip check
 
 ### Install the external OCR engine
 
@@ -616,7 +622,9 @@ Preserve existing configuration values when updating
 an existing local configuration.
 
 The local configuration file is excluded from
-version control.
+version control. On Linux, explicitly configure the installed tessdata directory
+if it is not beside the executable. See [REPRODUCIBILITY.md](REPRODUCIBILITY.md)
+for installation validation, troubleshooting and evidence boundaries.
 
 ## Data Preparation
 
@@ -702,9 +710,12 @@ The frozen protocol is `configs/final_experiment.json` (commit `dcb6655`).
 
 The validation-only command checks protocol and engine configuration; full
 execution checks the manifests and coverage. Checkpoint creation was exercised;
-interrupted-run recovery has not been independently demonstrated. Reproduction
-on a clean machine is still pending. The protocol is frozen and must not be
-retuned using the reported test results.
+interrupted-run recovery has not been independently demonstrated. A clean
+Python environment on the original Windows machine reproduced the tests and
+selected OCR/application checks, not the full held-out experiment. For exact
+historical source provenance, use tag `v0.7.0`; the later software refactor
+changes source hashes without changing the frozen protocol. The protocol must
+not be retuned using the reported test results.
 
 ## Repository Structure
 
@@ -750,8 +761,17 @@ retuned using the reported test results.
     |   |-- test_ocr.py
     |   |-- test_normalization.py
     |   |-- test_resizing.py
-    |   `-- test_application.py
+    |   |-- test_application.py
+    |   |-- test_config.py
+    |   |-- test_dataset.py
+    |   |-- test_preprocessing_edge_cases.py
+    |   |-- test_splitting_edge_cases.py
+    |   `-- test_final_statistics.py
     |
+    |-- .github/workflows/ci.yml
+    |-- CONTRIBUTING.md
+    |-- CITATION.cff
+    |-- REPRODUCIBILITY.md
     |-- .gitignore
     |-- check_environment.py
     |-- requirements.txt
@@ -772,7 +792,7 @@ configuration templates, and project documentation.
 ## Software Testing
 
 The latest verified automated test suite contains
-425 passing tests.
+485 passing tests.
 
 ### Test Coverage Areas
 
@@ -792,6 +812,9 @@ The latest verified automated test suite contains
 - Persian Unicode normalization and presets
 - Bicubic image resizing
 - Application service orchestration, validation and serialization (55 tests)
+- Configuration and dataset loading (20 additional tests)
+- Preprocessing and splitting edge cases (21 additional tests)
+- Statistical calculation validation (19 additional tests)
 
 ### Run Tests
 
@@ -799,36 +822,35 @@ The latest verified automated test suite contains
 
 ### Latest Verified Results
 
-| Metric               |       Result |
-| -------------------- | -----------: |
-| Total tests          |          425 |
-| Passed tests         |          425 |
-| Failed tests         |            0 |
-| Pass rate            |         100% |
-| Local execution time | 1.58 seconds |
+| Metric | Development environment | Clean Windows environment |
+| --- | ---: | ---: |
+| Passing tests | 485 | 485 |
+| Failed tests | 0 | 0 |
+| Core statement coverage (`src`) | 97.15% | 96.88% |
+| Uncovered core statements | 21 / 737 | 23 / 737 |
+| Dependency consistency | Passed | Passed |
 
-Passing automated tests do not imply complete code
-coverage or perfect recognition accuracy.
+The development run including the statistical script passed 485 tests in 5.13 s;
+combined statement coverage was 87.50% (882/1,008), including 61.25% (166/271)
+for `scripts/analyze_final_statistics.py`. The independent core-coverage run
+passed in 6.59 s. Coverage is statement coverage, not branch coverage or a
+whole-repository measure. Streamlit acceptance was manual.
 
-The latest local test run passed all 425 tests; `pip check` reported no broken requirements.
-Streamlit acceptance checks were manual, not automated browser tests.
-
-Code coverage measurement and continuous integration
-remain planned software quality tasks.
+The first GitHub Actions run succeeded at commit `21ba38d` (78 s); the workflow
+requires at least 95% core statement coverage. The exact Linux coverage was
+not recorded here. A December 2026 audit with pip-audit 2.10.1 reported no known
+vulnerabilities in the requirements or installed Python environment at audit time.
+This is not a guarantee of security or an audit of the native OCR engine.
 
 ### Real-Engine Validation
 
-The OCR integration has also been validated through
-actual Persian text recognition experiments.
-
-A real-engine portability experiment confirmed
-successful recognition using a language model
-directory path containing spaces.
-
-The tested recognition output remained unchanged.
-
-Executable paths containing spaces and other
-operating systems remain unverified.
+Windows tests verified executable and model directory paths containing spaces,
+matching Persian model SHA-256, and identical nonempty predictions on pilot
+image 21969. The independent Python installation reproduced the baseline and
+research predictions and metrics on that image. It also reproduced the original
+demo's successful raw-image recognition and known empty prediction with 2×
+upscaling. TXT and JSON exports were checked. These checks do not establish
+full-dataset equivalence or real-engine portability to Linux/macOS.
 
 ## Reproducibility
 
@@ -844,7 +866,9 @@ The project currently implements:
 - Repeated latency measurements
 - Quantitative evaluation metrics
 - Experimental integrity checks
-- Automated software tests
+- Automated software tests and Linux CI
+- Clean Windows environment installation and real-engine smoke tests
+- Recorded dependency audit and reproducibility limitations
 
 The experimental protocol separates exploratory
 pilot analysis from development-set selection
@@ -870,7 +894,7 @@ and held-out test evaluation.
 | Interactive application                     | Completed |
 | Application service benchmark               | Completed |
 | Academic demonstration and failure analysis | Completed |
-| Additional software quality validation      | Planned   |
+| Additional software quality validation      | Completed |
 | Final research documentation                | Planned   |
 | Academic portfolio preparation              | Ongoing   |
 
@@ -888,8 +912,8 @@ in computer vision, natural language processing,
 machine learning evaluation, and reproducible
 experimental methodology.
 
-The research is ongoing and has not been presented
-as a peer-reviewed publication.
+The reported experimental study is complete; the academic deliverables and
+release review are tracked separately. This project is not a peer-reviewed publication.
 
 ## Documentation
 
@@ -898,6 +922,9 @@ as a peer-reviewed publication.
 - [Project Roadmap](PROJECT_CHECKLIST.md)
 - [Project Governance](PROJECT_GOVERNANCE.md)
 - [Version History](CHANGELOG.md)
+- [Reproducibility and validation](REPRODUCIBILITY.md)
+- [Contribution guide](CONTRIBUTING.md)
+- [Software citation metadata](CITATION.cff)
 - [Source Code License](LICENSE)
 
 The project governance document defines development,
@@ -908,6 +935,13 @@ and academic portfolio standards.
 
 Research documentation is maintained in a separate
 structured Google Drive workspace.
+
+**Research documentation:** [Google Drive — Persian Vision OCR](https://drive.google.com/drive/folders/1HO2EiPoUv0v2xOoynXANviu9GTj3ZK4J?usp=drive_link)
+
+The folder contains the academic documentation and supporting evidence. Access
+is subject to the owner’s sharing permissions. The GitHub repository is the
+authoritative source for code and version history. Final academic documents
+should link back to this repository and the relevant released version.
 
 Current documentation areas include:
 
@@ -961,6 +995,12 @@ this repository.
 
 No explicit dataset redistribution license was
 identified during the project licensing review.
+
+## Citation
+
+For citation metadata, see [CITATION.cff](CITATION.cff). Cite the actual software
+version used, and cite the original IDPL-PFOD paper for the dataset. The historical
+research milestone is v0.7.0; this software version is prepared for v1.0.0.
 
 ## License
 

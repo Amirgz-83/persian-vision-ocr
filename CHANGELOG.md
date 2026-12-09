@@ -8,6 +8,22 @@ for development milestones and academic releases.
 
 ## [Unreleased]
 
+### Statistical Validation and Security Audit
+
+- Added 19 automated statistical validation tests.
+- Verified corpus metrics, paired comparisons, bootstrap
+  resampling, permutation testing, and Holm correction.
+- Increased the automated test suite to 485 passing tests.
+- Maintained 97.15% core statement coverage.
+- Measured 61.25% statistical analysis script coverage.
+- Measured 87.50% combined statement coverage.
+- Audited recorded and installed Python dependencies
+  using pip-audit 2.10.1.
+- No known dependency vulnerabilities were reported
+  at the time of the audit.
+- Added a GitHub Actions continuous integration workflow.
+- Configured a minimum core statement coverage of 95%.
+
 ### Software Quality and Reproducibility
 
 - Corrected the machine-specific PyArrow dependency reference.

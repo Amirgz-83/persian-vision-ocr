@@ -301,15 +301,13 @@ not evaluated; the alternative OCR engine remains optional.
 
 - [ ] Review complete source-code architecture
 - [ ] Review type hints and docstrings
-- [x] Refactor duplicated implementation- [ ] Expand integration testing
-- [ ] Expand regression testing
-- [x] Measure automated test coverage
+- [x] Refactor duplicated implementation
+- [ ] Expand integration testing
+- [x] Expand regression testing- [x] Measure automated test coverage
 - [ ] Review dependency compatibility
-- [ ] Configure GitHub Actions
-- [ ] Verify continuous integration workflows
+- [x] Configure GitHub Actions- [ ] Verify continuous integration workflows
 - [ ] Add verified CI status badge
-- [ ] Review dependency security
-- [ ] Verify executable paths containing spaces
+- [x] Review dependency security- [ ] Verify executable paths containing spaces
 - [ ] Verify clean-install reproducibility
 - [ ] Investigate cross-platform compatibility
 - [ ] Create CONTRIBUTING.md

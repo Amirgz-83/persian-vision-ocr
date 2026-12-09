@@ -281,7 +281,7 @@ not evaluated; the alternative OCR engine remains optional.
 - [x] Update academic portfolio evidence
 - [x] Commit and push implementation, benchmark and demo (`ada2b64`)
 - [x] Commit and push Phase 08 changes
-- [ ] Publish development milestone v0.8.0
+- [x] Publish development milestone v0.8.0
 
 ## Phase 09 — Software Quality & Reproducibility
 
@@ -301,10 +301,9 @@ not evaluated; the alternative OCR engine remains optional.
 
 - [ ] Review complete source-code architecture
 - [ ] Review type hints and docstrings
-- [ ] Refactor duplicated implementation
-- [ ] Expand integration testing
+- [x] Refactor duplicated implementation- [ ] Expand integration testing
 - [ ] Expand regression testing
-- [ ] Measure automated test coverage
+- [x] Measure automated test coverage
 - [ ] Review dependency compatibility
 - [ ] Configure GitHub Actions
 - [ ] Verify continuous integration workflows

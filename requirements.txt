@@ -45,7 +45,7 @@ prompt_toolkit==3.0.53
 protobuf==7.36.2
 psutil==7.2.2
 pure_eval==0.2.4
-pyarrow @ file:///E:/AI_Projects/persian-vision-ocr/downloads/pyarrow-26.0.1-cp312-cp312-win_amd64.whl#sha256=9379f0d1056cad6866c4697aec83a15830202ec7e0bd52f8bd508b316260fa61
+pyarrow==26.0.1
 pydeck==0.9.3
 Pygments==2.21.0
 pyparsing==3.3.3
@@ -71,3 +71,5 @@ uvicorn==0.56.0
 watchdog==7.1.1
 wcwidth==0.9.6
 websockets==17.4
+coverage==7.18.0
+pytest-cov==7.1.0

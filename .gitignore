@@ -62,3 +62,14 @@ presentation/
 
 # Machine-specific configuration
 configs/local_config.json
+
+# Local experimental outputs and downloaded dependencies
+/results/
+/downloads/
+
+# Local OCR models
+*.traineddata
+
+# Coverage reports
+.coverage.*
+/coverage.xml

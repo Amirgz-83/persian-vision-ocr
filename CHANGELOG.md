@@ -8,6 +8,21 @@ for development milestones and academic releases.
 
 ## [Unreleased]
 
+### Software Quality and Reproducibility
+
+- Corrected the machine-specific PyArrow dependency reference.
+- Extended Git ignore rules for local research artifacts.
+- Added reproducible test coverage dependencies.
+- Established initial core statement coverage of 84.94%.
+- Added 20 configuration and dataset tests.
+- Added 21 preprocessing and splitting edge-case tests.
+- Increased the automated test suite from 425 to 466 passing tests.
+- Increased core statement coverage to 95.11% through additional tests.
+- Removed four redundant preprocessing function definitions.
+- Removed 91 lines of duplicated preprocessing code.
+- Achieved 97.15% core statement coverage after refactoring.
+- Achieved 100% statement coverage in nine executable core modules.
+- Preserved the active preprocessing algorithms and historical research results.
 - Additional quality assurance, clean-install reproduction and CI.
 - Final academic deliverables and public release review.
 

@@ -2,6 +2,7 @@
 
 ### A Comparative Study of Image Preprocessing and Persian-Specific Text Normalization for Optical Character Recognition
 
+[![Python CI](https://github.com/Amirgz-83/persian-vision-ocr/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Amirgz-83/persian-vision-ocr/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/Python-3.12-blue)
 ![Computer Vision](https://img.shields.io/badge/Computer%20Vision-OpenCV-green)
 ![NLP](https://img.shields.io/badge/NLP-Persian-orange)
@@ -9,6 +10,7 @@
 ![Local Tests](https://img.shields.io/badge/Local%20Tests-425%20Passed-brightgreen)
 ![License](https://img.shields.io/badge/License-MIT-blue)
 ![Status](https://img.shields.io/badge/Status-In%20Development-yellow)
+![Core Coverage](https://img.shields.io/badge/Core%20Coverage-97.15%25-brightgreen)
 
 ## Overview
 
@@ -65,12 +67,12 @@ The diagnostic comparison below uses one self-authored image (914 × 64 pixels),
 with Persian language, OEM 1 and N11 fixed. These are exploratory single runs.
 
 | Condition | Image processing | PSM | Normalized CER | Normalized WER |
-| --- | --- | ---: | ---: | ---: |
-| Research | Bicubic 2× | 7 | 100% | 100% |
-| D01 | Raw | 7 | 0% | 0% |
-| D02 | Raw | 6 | 0% | 0% |
-| D03 | Bicubic 2× | 6 | 100% | 100% |
-| D04 | Raw | 13 | 3.7736% | 10% |
+| --------- | ---------------- | --: | -------------: | -------------: |
+| Research  | Bicubic 2×       |   7 |           100% |           100% |
+| D01       | Raw              |   7 |             0% |             0% |
+| D02       | Raw              |   6 |             0% |             0% |
+| D03       | Bicubic 2×       |   6 |           100% |           100% |
+| D04       | Raw              |  13 |        3.7736% |            10% |
 
 The two upscaled runs returned empty predictions. In D04, normalization reduced
 CER from 5.6604% and WER from 20%. Zero error in D01 and D02 is a single-image
@@ -85,14 +87,14 @@ repetitions and one warm-up per image/configuration (1,000 timed and 200 warm-up
 executions). Reference-based evaluation was enabled; prediction consistency was
 1,000/1,000 against warm-up and source preservation checks passed.
 
-| Metric (ms) | Baseline | Research |
-| --- | ---: | ---: |
-| Mean service latency | 45.3484 | 61.8715 |
-| Median service latency | 45.0823 | 60.4421 |
-| P95 service latency | 56.1012 | 77.1536 |
-| Mean file-to-result latency | 46.3307 | 62.8340 |
-| Mean OCR latency | 45.0493 | 61.3494 |
-| Mean normalization latency | 0.0048 | 0.0248 |
+| Metric (ms)                 | Baseline | Research |
+| --------------------------- | -------: | -------: |
+| Mean service latency        |  45.3484 |  61.8715 |
+| Median service latency      |  45.0823 |  60.4421 |
+| P95 service latency         |  56.1012 |  77.1536 |
+| Mean file-to-result latency |  46.3307 |  62.8340 |
+| Mean OCR latency            |  45.0493 |  61.3494 |
+| Mean normalization latency  |   0.0048 |   0.0248 |
 
 Baseline uses P00_raw/N00_raw; Research uses U01_cubic_2x/N11_conservative_digits;
 both use fas, OEM 1 and PSM 7. Mean service latency increased by approximately
@@ -106,31 +108,31 @@ To reproduce after preparing the matching pilot dataset, model and protocol,
 use `python -m scripts.benchmark_application` (preserve original outputs first).
 The benchmark predates the two demo-generation dependencies added subsequently.
 
-| Application milestone | Commit |
-| --- | --- |
+| Application milestone  | Commit    |
+| ---------------------- | --------- |
 | Service implementation | `12cfeb7` |
-| Streamlit interface | `d2f8b2d` |
-| Interface refinement | `2be3e78` |
-| Performance benchmark | `719d4a4` |
+| Streamlit interface    | `d2f8b2d` |
+| Interface refinement   | `2be3e78` |
+| Performance benchmark  | `719d4a4` |
 | Original demonstration | `ada2b64` |
 
 ## Current Research Milestones
 
-| Milestone                          | Verified result |
-| ---------------------------------- | --------------: |
-| Validated Persian text images      |          30,138 |
-| Experimental dataset partitions    |               4 |
-| Configurable preprocessing presets |              17 |
-| Pilot preprocessing observations   |           1,700 |
-| Full pilot OCR observations        |             300 |
-| Preliminary PSM observations       |              18 |
-| Passing automated tests            |             425 |
-| Normalization presets | 14 |
-| Development OCR observations | 20,000 |
-| Combined development records | 100,000 |
-| Held-out test images | 3,000 |
-| Held-out paired observations | 12,000 |
-| Timed application benchmark executions | 1,000 |
+| Milestone                              | Verified result |
+| -------------------------------------- | --------------: |
+| Validated Persian text images          |          30,138 |
+| Experimental dataset partitions        |               4 |
+| Configurable preprocessing presets     |              17 |
+| Pilot preprocessing observations       |           1,700 |
+| Full pilot OCR observations            |             300 |
+| Preliminary PSM observations           |              18 |
+| Passing automated tests                |             425 |
+| Normalization presets                  |              14 |
+| Development OCR observations           |          20,000 |
+| Combined development records           |         100,000 |
+| Held-out test images                   |           3,000 |
+| Held-out paired observations           |          12,000 |
+| Timed application benchmark executions |           1,000 |
 
 The preprocessing and OCR observations represent experimental
 conditions rather than independent dataset images.
@@ -141,12 +143,12 @@ The selected pipeline uses bicubic 2× upscaling, pretrained Tesseract
 (`fas`, OEM 1, PSM 7), and `N11_conservative_digits`. Configuration
 selection used pilot and development data before the test protocol was frozen.
 
-| Condition | Corpus CER | Corpus WER |
-| --- | ---: | ---: |
-| A — Original image, raw text | 27.0634% | 52.7011% |
-| B — Upscaling only | 20.3263% | 35.6437% |
-| C — Normalization only | 26.9455% | 52.4344% |
-| D — Combined | 20.1922% | 35.2037% |
+| Condition                    | Corpus CER | Corpus WER |
+| ---------------------------- | ---------: | ---------: |
+| A — Original image, raw text |   27.0634% |   52.7011% |
+| B — Upscaling only           |   20.3263% |   35.6437% |
+| C — Normalization only       |   26.9455% |   52.4344% |
+| D — Combined                 |   20.1922% |   35.2037% |
 
 **Relative reductions: 25.39% CER and 33.20% WER on 3,000 held-out images.**
 
@@ -161,11 +163,11 @@ Paired image-level bootstrap resampling stratified by background (10,000
 iterations) and two-sided paired sign-flip permutation testing (10,000
 iterations) were applied under the frozen protocol.
 
-| Primary CER comparison | Change (percentage points) | 95% bootstrap CI | Holm-adjusted p |
-| --- | ---: | --- | ---: |
-| Image only vs baseline | −6.7370 | [−7.4227, −6.0605] | ≈ 0.000300 |
-| Text only vs baseline | −0.1179 | [−0.1333, −0.1033] | ≈ 0.000300 |
-| Combined vs baseline | −6.8711 | [−7.5578, −6.1928] | ≈ 0.000300 |
+| Primary CER comparison | Change (percentage points) | 95% bootstrap CI   | Holm-adjusted p |
+| ---------------------- | -------------------------: | ------------------ | --------------: |
+| Image only vs baseline |                    −6.7370 | [−7.4227, −6.0605] |      ≈ 0.000300 |
+| Text only vs baseline  |                    −0.1179 | [−0.1333, −0.1033] |      ≈ 0.000300 |
+| Combined vs baseline   |                    −6.8711 | [−7.5578, −6.1928] |      ≈ 0.000300 |
 
 All three primary comparisons rejected their null hypotheses after Holm
 correction. The confidence intervals are individual percentile intervals,
@@ -183,15 +185,15 @@ not simultaneous intervals. Monte Carlo p-values are not zero.
 
 ### Research traceability
 
-| Milestone | Commit |
-| --- | --- |
-| Normalization | `647b0a7` |
+| Milestone                         | Commit    |
+| --------------------------------- | --------- |
+| Normalization                     | `647b0a7` |
 | Pilot preprocessing and upscaling | `44db8b2` |
-| Development screening | `c8ad925` |
-| Combined evaluation and ablation | `00d5d56` |
-| Frozen protocol | `dcb6655` |
-| Held-out runner | `9335706` |
-| Statistical analysis | `19d885e` |
+| Development screening             | `c8ad925` |
+| Combined evaluation and ablation  | `00d5d56` |
+| Frozen protocol                   | `dcb6655` |
+| Held-out runner                   | `9335706` |
+| Statistical analysis              | `19d885e` |
 
 ## Research Question
 
@@ -514,23 +516,23 @@ Raw and normalized recognition results are reported separately.
 
 ## Technology Stack
 
-| Technology    | Purpose                                 |
-| ------------- | --------------------------------------- |
-| Python        | Core programming language               |
-| OpenCV        | Computer vision and image preprocessing |
-| NumPy         | Numerical computations                  |
-| Pillow        | Image manipulation                      |
-| Tesseract OCR | Persian text recognition engine         |
-| Pytesseract   | Python interface to Tesseract           |
-| Pandas        | Dataset and result management           |
-| Matplotlib    | Scientific visualization                |
-| JiWER         | OCR error measurement                   |
-| Pytest        | Automated testing                       |
-| Jupyter       | Experimental analysis                   |
-| Git           | Version control                         |
-| Streamlit | Interactive local interface |
-| PyArrow | Application dependency |
-| Arabic Reshaper / Python BiDi | Original demo image rendering fallback |
+| Technology                    | Purpose                                 |
+| ----------------------------- | --------------------------------------- |
+| Python                        | Core programming language               |
+| OpenCV                        | Computer vision and image preprocessing |
+| NumPy                         | Numerical computations                  |
+| Pillow                        | Image manipulation                      |
+| Tesseract OCR                 | Persian text recognition engine         |
+| Pytesseract                   | Python interface to Tesseract           |
+| Pandas                        | Dataset and result management           |
+| Matplotlib                    | Scientific visualization                |
+| JiWER                         | OCR error measurement                   |
+| Pytest                        | Automated testing                       |
+| Jupyter                       | Experimental analysis                   |
+| Git                           | Version control                         |
+| Streamlit                     | Interactive local interface             |
+| PyArrow                       | Application dependency                  |
+| Arabic Reshaper / Python BiDi | Original demo image rendering fallback  |
 
 ## Tested Environment
 
@@ -542,10 +544,10 @@ Raw and normalized recognition results are reported separately.
 | Pytesseract      | 0.3.13         |
 | Leptonica        | 1.87.0         |
 | Execution device | CPU            |
-| Streamlit | 1.68.0 |
-| PyArrow | 26.0.1 |
-| Arabic Reshaper | 3.1.0 |
-| Python BiDi | 0.6.12 |
+| Streamlit        | 1.68.0         |
+| PyArrow          | 26.0.1         |
+| Arabic Reshaper  | 3.1.0          |
+| Python BiDi      | 0.6.12         |
 
 Python dependencies are recorded in `requirements.txt`.
 
@@ -692,10 +694,10 @@ python -m scripts.analyze_final_statistics
 
 The frozen protocol is `configs/final_experiment.json` (commit `dcb6655`).
 
-| Integrity artifact | SHA-256 |
-| --- | --- |
-| Frozen protocol | `6cda9630729276f783c346038b6881c04c35cb04bdfe6163cc198a6be79854a6` |
-| Test manifest | `782c702901cd8198cc4b60edf3e847a30dd9bd600cd7e68d15c0dd9157ed4201` |
+| Integrity artifact  | SHA-256                                                            |
+| ------------------- | ------------------------------------------------------------------ |
+| Frozen protocol     | `6cda9630729276f783c346038b6881c04c35cb04bdfe6163cc198a6be79854a6` |
+| Test manifest       | `782c702901cd8198cc4b60edf3e847a30dd9bd600cd7e68d15c0dd9157ed4201` |
 | Persian traineddata | `db1c0a91208aff00d3cf1ed2c1d23f76419afd5f024688b4f71adc3f2ce4a505` |
 
 The validation-only command checks protocol and engine configuration; full
@@ -850,27 +852,27 @@ and held-out test evaluation.
 
 ## Research Progress
 
-| Research stage                          | Status      |
-| --------------------------------------- | ----------- |
-| Research planning | Completed |
-| Development environment                 | Completed   |
-| Version control infrastructure          | Completed   |
-| Dataset preparation and EDA             | Completed   |
-| Image preprocessing                     | Completed   |
-| Tesseract OCR integration               | Completed   |
-| Pilot OCR baseline                      | Completed   |
-| Preliminary recognition error analysis  | Completed   |
-| Persian text normalization | Completed |
-| Comparative preprocessing evaluation | Completed |
-| Development-set configuration selection | Completed |
-| Final held-out test evaluation | Completed |
-| Final statistical analysis | Completed |
-| Interactive application                 | Completed   |
-| Application service benchmark | Completed |
+| Research stage                              | Status    |
+| ------------------------------------------- | --------- |
+| Research planning                           | Completed |
+| Development environment                     | Completed |
+| Version control infrastructure              | Completed |
+| Dataset preparation and EDA                 | Completed |
+| Image preprocessing                         | Completed |
+| Tesseract OCR integration                   | Completed |
+| Pilot OCR baseline                          | Completed |
+| Preliminary recognition error analysis      | Completed |
+| Persian text normalization                  | Completed |
+| Comparative preprocessing evaluation        | Completed |
+| Development-set configuration selection     | Completed |
+| Final held-out test evaluation              | Completed |
+| Final statistical analysis                  | Completed |
+| Interactive application                     | Completed |
+| Application service benchmark               | Completed |
 | Academic demonstration and failure analysis | Completed |
-| Additional software quality validation  | Planned     |
-| Final research documentation            | Planned     |
-| Academic portfolio preparation          | Ongoing     |
+| Additional software quality validation      | Planned   |
+| Final research documentation                | Planned   |
+| Academic portfolio preparation              | Ongoing   |
 
 See [PROJECT_CHECKLIST.md](PROJECT_CHECKLIST.md)
 for the detailed project roadmap.

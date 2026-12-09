@@ -305,9 +305,10 @@ not evaluated; the alternative OCR engine remains optional.
 - [ ] Expand integration testing
 - [x] Expand regression testing- [x] Measure automated test coverage
 - [ ] Review dependency compatibility
-- [x] Configure GitHub Actions- [ ] Verify continuous integration workflows
+- [x] Configure GitHub Actions- -[x] Verify continuous integration workflows
 - [ ] Add verified CI status badge
-- [x] Review dependency security- [ ] Verify executable paths containing spaces
+- [x] Review dependency security
+- [ ] Verify executable paths containing spaces
 - [ ] Verify clean-install reproducibility
 - [ ] Investigate cross-platform compatibility
 - [ ] Create CONTRIBUTING.md

@@ -6,9 +6,9 @@ documented in this file.
 The project uses a semantic versioning strategy
 for development milestones and academic releases.
 
-## [Unreleased] — target v1.0.0
+## [1.0.0] - Final Academic and Software Release
 
-### Release preparation and independent validation
+### Final academic consolidation and independent validation
 
 - Verified first Linux GitHub Actions run at commit `21ba38d` (78 seconds).
 - Corrected stale test badges, project status and malformed roadmap entries.
@@ -21,9 +21,12 @@ for development milestones and academic releases.
 - Documented installation recovery from SSL transfer failure and local-path
   misconfiguration; no research dependency versions or frozen results changed.
 - Added contribution, software citation and reproducibility documentation.
-- Linked the owner-provided [research documentation workspace](https://drive.google.com/drive/folders/1HO2EiPoUv0v2xOoynXANviu9GTj3ZK4J?usp=drive_link); public access and reciprocal links remain to be verified.
+- Linked the owner-provided [research documentation workspace](https://drive.google.com/drive/folders/1HO2EiPoUv0v2xOoynXANviu9GTj3ZK4J?usp=drive_link); the folder was observed accessible without sign-in; individual document links and private-content review remain separate checks.
 - Prepared application version 1.0.0; skipped the intermediate v0.9.0 release.
-- Final academic deliverables and publication remain separate release gates.
+- Prepared final English and Persian reports, university presentation, defense guide, CV and portfolio updates.
+- Prepared GitHub profile updates and reciprocal academic documentation links.
+- Verified three successful CI runs through commit `0129167` (latest run: 74 seconds).
+- Final tag, publication and backup remain separate release gates.
 
 ### Statistical Validation and Security Audit
 

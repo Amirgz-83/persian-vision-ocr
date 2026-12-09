@@ -318,8 +318,8 @@ not evaluated; the alternative OCR engine remains optional.
 - [x] Create CITATION.cff
 - [x] Finalize reproducibility documentation
 - [x] Update README and CHANGELOG
-- [ ] Update academic portfolio evidence
-- [ ] Commit and push Phase 09 changes
+- [x] Update academic portfolio evidence
+- [x] Commit and push Phase 09 changes
 - Intermediate v0.9.0 release intentionally omitted; next publication is v1.0.0.
 
 Phase 09 validation: 485 tests, 97.15% development core coverage and 96.88%
@@ -332,24 +332,24 @@ checks are retained below; see REPRODUCIBILITY.md.
 
 - [ ] Review the final research proposal
 - [ ] Review research questions and hypotheses
-- [ ] Consolidate the experimental methodology
-- [ ] Consolidate verified research results
+- [x] Consolidate the experimental methodology
+- [x] Consolidate verified research results
 - [ ] Review all research figures
 - [ ] Review all evaluation tables
-- [ ] Finalize English technical documentation
-- [ ] Prepare the English research report
-- [ ] Prepare the Persian academic report
-- [ ] Prepare the Persian academic presentation
+- [x] Finalize English technical documentation
+- [x] Prepare the English research report
+- [x] Prepare the Persian academic report
+- [x] Prepare the Persian academic presentation
 - [ ] Complete literature references
-- [ ] Document scientific contributions
-- [ ] Document research limitations
-- [ ] Document future research directions
+- [x] Document scientific contributions
+- [x] Document research limitations
+- [x] Document future research directions
 - [ ] Verify dataset and model attribution
 - [ ] Review public documentation permissions
 - [ ] Verify documentation version history
 - [ ] Verify associated source-code commits
-- [ ] Finalize the English README
-- [ ] Update CHANGELOG
+- [x] Finalize the English README
+- [x] Update CHANGELOG
 - [ ] Finalize documentation register
 - [ ] Organize final Google Drive deliverables
 - [ ] Commit and push documentation changes
@@ -362,28 +362,33 @@ checks are retained below; see REPRODUCIBILITY.md.
 - [ ] Finalize verified research milestone records
 - [ ] Finalize academic portfolio evidence log
 - [ ] Select representative scientific figures
-- [ ] Prepare public demonstration screenshots
+- [x] Prepare public demonstration screenshots
 - [ ] Prepare a project demonstration video
 - [ ] Publish verified experimental results
 - [x] Add owner-provided [research documentation folder link](https://drive.google.com/drive/folders/1HO2EiPoUv0v2xOoynXANviu9GTj3ZK4J?usp=drive_link) to repository documentation
 - [ ] Verify public access and reciprocal GitHub links in final Drive documents
-- [ ] Prepare an English project abstract
-- [ ] Prepare a one-page academic project summary
-- [ ] Prepare an English CV project description
-- [ ] Prepare concise CV achievement statements
-- [ ] Prepare a research contribution summary
-- [ ] Prepare an academic interview summary
-- [ ] Prepare technical interview questions and answers
-- [ ] Document individual research contributions
-- [ ] Document engineering skills demonstrated
-- [ ] Document research methodology skills demonstrated
-- [ ] Prepare final reproducibility instructions
+- [x] Prepare an English project abstract
+- [x] Prepare a one-page academic project summary
+- [x] Prepare an English CV project description
+- [x] Prepare concise CV achievement statements
+- [x] Prepare a research contribution summary
+- [x] Prepare an academic interview summary
+- [x] Prepare technical interview questions and answers
+- [x] Document individual research contributions
+- [x] Document engineering skills demonstrated
+- [x] Document research methodology skills demonstrated
+- [x] Prepare final reproducibility instructions
 - [ ] Review all academic claims against verified evidence
 - [ ] Review third-party redistribution permissions
 - [ ] Complete final repository quality review
 - [ ] Complete final automated validation
-- [ ] Finalize CHANGELOG for version 1.0.0
+- [x] Finalize CHANGELOG for version 1.0.0
 - [ ] Commit and push final project changes
 - [ ] Create annotated Git tag v1.0.0
 - [ ] Publish GitHub release v1.0.0
 - [ ] Verify final public repository and release
+
+Final release gate: CI runs #1–#3 passed through `0129167`. Final commit CI,
+publication, backup, public permissions and confirmation of remaining Drive
+updates must be checked separately. Optional exhaustive reviews and video are
+not claimed as completed.

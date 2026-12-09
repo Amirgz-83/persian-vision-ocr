@@ -31,9 +31,9 @@ The held-out experiment and statistical analysis are complete. The
 interactive application and its performance benchmark are implemented and validated locally.
 Software quality assurance includes automated regression and statistical tests,
 Linux continuous integration, a dependency vulnerability audit, and independent
-Windows installation and application validation. This source is prepared for
-the first complete academic release, v1.0.0; publication and academic deliverables
-are tracked separately in the project checklist.
+Windows installation and application validation. Persian Vision OCR v1.0.0 consolidates the validated scientific research,
+interactive OCR application, software quality assurance, reproducibility assessment,
+and final academic documentation. Publication status is tracked in the project checklist.
 
 ## Interactive Application (introduced in v0.8.0)
 
@@ -895,8 +895,8 @@ and held-out test evaluation.
 | Application service benchmark               | Completed |
 | Academic demonstration and failure analysis | Completed |
 | Additional software quality validation      | Completed |
-| Final research documentation                | Planned   |
-| Academic portfolio preparation              | Ongoing   |
+| Final research documentation                | Prepared  |
+| Academic portfolio preparation              | Prepared  |
 
 See [PROJECT_CHECKLIST.md](PROJECT_CHECKLIST.md)
 for the detailed project roadmap.
@@ -1000,7 +1000,7 @@ identified during the project licensing review.
 
 For citation metadata, see [CITATION.cff](CITATION.cff). Cite the actual software
 version used, and cite the original IDPL-PFOD paper for the dataset. The historical
-research milestone is v0.7.0; this software version is prepared for v1.0.0.
+research milestone is v0.7.0; this software version is v1.0.0.
 
 ## License
 

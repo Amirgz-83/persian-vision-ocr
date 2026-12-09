@@ -1,12 +1,12 @@
 # Reproducibility and software validation
 
-**Project:** Persian Vision OCR  
-**Author:** Amirhossein Goudarzi  
-**Scope:** v1.0.0 release preparation, December 2026  
+**Project:** Persian Vision OCR
+**Author:** Amirhossein Goudarzi
+**Scope:** v1.0.0 software validation, December 2026
 **Source snapshot reviewed:** `c8435823b2e66bff77e7d6ef77343050970b1804`
 
-**Source repository:** [GitHub](https://github.com/Amirgz-83/persian-vision-ocr)  
-**Academic documentation:** [Google Drive — Persian Vision OCR](https://drive.google.com/drive/folders/1HO2EiPoUv0v2xOoynXANviu9GTj3ZK4J?usp=drive_link)  
+**Source repository:** [GitHub](https://github.com/Amirgz-83/persian-vision-ocr)
+**Academic documentation:** [Google Drive — Persian Vision OCR](https://drive.google.com/drive/folders/1HO2EiPoUv0v2xOoynXANviu9GTj3ZK4J?usp=drive_link)
 
 Access to Drive materials is subject to sharing permissions; private data and
 restricted artifacts are not required for the automated tests.
@@ -114,4 +114,4 @@ Quality commits: `812839e` (core tests/refactoring), `21ba38d` (statistical test
 
 ## 7. Release and private evidence
 
-Phase 09 evidence is suitable for an academic engineering portfolio when described with the limitations above. Keep raw experimental archives and private configuration outside Git. Preserve the original reports, protocol and model checksum. The v1.0.0 publication, final academic reports, portfolio synchronization and final release checks are tracked in `PROJECT_CHECKLIST.md`. No intermediate v0.9.0 publication is required.
+Phase 09 evidence is suitable for an academic engineering portfolio when described with the limitations above. Keep raw experimental archives and private configuration outside Git. Preserve the original reports, protocol and model checksum. The v1.0.0 publication, academic documentation synchronization and final release checks are tracked in `PROJECT_CHECKLIST.md`. No intermediate v0.9.0 publication is required.
